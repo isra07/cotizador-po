@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -13,18 +12,10 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 140'%3E%3Crect width='260' height='140' rx='26' fill='%23fff'/%3E%3Cg stroke='%230e1b33' fill='none' stroke-width='6'%3E%3Cpath d='M0,70 H56 M204,70 H260'/%3E%3Cpath d='M56,70 C82,22 178,22 204,70 C178,118 82,118 56,70 Z' stroke-linejoin='round'/%3E%3Ccircle cx='130' cy='70' r='32'/%3E%3Cpath d='M130,51 V94 A24,24 0 1,1 154,70 H119'/%3E%3C/g%3E%3C/svg%3E" />
   <title>Profesionales Ópticos — Lista de Precios & Cotizador</title>
   <style>
-    :root {
-      --navy:#0e1b33; --navy2:#192e54; --gold:#b8924a; --gold-soft:#faf6ee;
-      --blue:#1d4ed8; --bg:#f6f5f0; --surface:#ffffff; --text:#0e1b33;
-      --muted:#64748b; --line:#e6e3da; --green:#146c43; --green-bg:#ecf7f1;
-      --green-line:#badbcc; --red:#dc2626; --red-bg:#fef2f2; --wa:#15803d;
-      --r:18px; --sh:0 4px 20px rgba(14,27,51,.045);
-    }
+    :root{--navy:#0e1b33;--navy2:#192e54;--gold:#b8924a;--gold-soft:#faf6ee;--blue:#1d4ed8;--bg:#f6f5f0;--surface:#fff;--text:#0e1b33;--muted:#64748b;--line:#e6e3da;--green:#146c43;--green-bg:#ecf7f1;--green-line:#badbcc;--red:#dc2626;--red-bg:#fef2f2;--wa:#15803d;--r:18px;--sh:0 4px 20px rgba(14,27,51,.045)}
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;padding-bottom:92px;overflow-x:hidden;font-variant-numeric:tabular-nums}
-
-    /* Header Blanco Editorial (integra perfecto tu logo original) */
-    header{background:#ffffff;border-top:4px solid var(--navy);border-bottom:1px solid var(--line);padding:10px 22px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(14,27,51,.05)}
+    header{background:#fff;border-top:4px solid var(--navy);border-bottom:1px solid var(--line);padding:10px 22px;position:sticky;top:0;z-index:30;box-shadow:0 4px 18px rgba(14,27,51,.05)}
     .topbar{max-width:1420px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
     .brand{display:flex;align-items:center;gap:14px}
     .logo-slot{display:flex;align-items:center;gap:12px}
@@ -36,23 +27,18 @@
     .t-btn{border:1px solid var(--line);background:#fafaf8;color:var(--navy);padding:8px 14px;border-radius:11px;font-size:.81rem;font-weight:700;cursor:pointer;transition:all .16s}
     .t-btn:hover{border-color:var(--navy);background:#fff}
     .t-btn.add{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .t-btn.add:hover{background:var(--navy2)}
     .t-btn.client-on{background:var(--gold);color:#fff;border-color:var(--gold)}
-
-    /* Hero Buscador & Laboratorios */
     .hub{max-width:1420px;margin:20px auto 0;padding:0 20px}
     .hub-card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 24px;box-shadow:var(--sh);position:relative;overflow:hidden}
     .hub-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--navy),var(--gold),var(--navy))}
     .hub-top{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
     .hub-title{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--navy);line-height:1.15}
     .hub-quote{font-size:.8rem;color:var(--muted);font-style:italic}
-
     .search-hero{position:relative;margin-bottom:18px}
     .search-hero input{width:100%;padding:14px 46px 14px 48px;font-size:.98rem;border:1.5px solid var(--line);border-radius:14px;background:#faf9f6;color:var(--navy);outline:none;transition:all .16s}
     .search-hero input:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(184,146,74,.14)}
     .search-hero .s-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:1.1rem;pointer-events:none;opacity:.7}
     .search-hero .s-clr{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:none;background:#e6e3da;color:var(--navy);width:26px;height:26px;border-radius:50%;font-weight:800;cursor:pointer;display:none}
-
     .hub-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.1px;color:var(--gold);margin-bottom:9px;display:block}
     .labs-grid{display:flex;gap:9px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
     .lab-card-btn{display:flex;align-items:center;gap:8px;white-space:nowrap;border:1.5px solid var(--line);background:#faf9f6;color:var(--navy);padding:10px 16px;border-radius:12px;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .16s}
@@ -60,57 +46,54 @@
     .lab-card-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:0 6px 16px rgba(14,27,51,.18)}
     .lab-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
     .lab-cnt{font-size:.74rem;opacity:.72;font-weight:600}
-
     .subfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:13px;border-top:1px solid #f1efe8}
     .pills-scroll{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none}
     .pills-scroll::-webkit-scrollbar{display:none}
-    .cat-pill{white-space:nowrap;border:1px solid transparent;background:#f4f2ec;color:#475569;padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .14s}
+    .cat-pill{white-space:nowrap;border:1px solid transparent;background:#f4f2ec;color:#475569;padding:6px 14px;border-radius:999px;font-size:.78rem;font-weight:600;cursor:pointer}
     .cat-pill:hover{background:#eae6dc;color:var(--navy)}
     .cat-pill.active{background:var(--navy);color:#fff}
     .right-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
     .tech-select{padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:.81rem;font-weight:700;color:var(--navy);cursor:pointer}
-    .view-sw{display:inline-flex;background:#f4f2ec;padding:3px;border-radius:10px;border:1px solid var(--line)}
-    .v-btn{border:none;background:transparent;color:var(--muted);padding:5px 11px;border-radius:7px;font-size:.77rem;font-weight:700;cursor:pointer}
+    .view-sw{display:inline-flex;background:#f4f2ec;padding:3px;border-radius:10px;border:1px solid var(--line);gap:2px}
+    .v-btn{border:none;background:transparent;color:var(--muted);padding:5px 10px;border-radius:7px;font-size:.76rem;font-weight:700;cursor:pointer;white-space:nowrap}
     .v-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,.08)}
-
-    /* Workspace */
     .workspace{max-width:1420px;margin:18px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 405px;gap:22px;align-items:start}
     .workspace>section{min-width:0}
-    .res-bar{font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-
-    /* Tarjetas Boutique */
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:15px}
-    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .16s,box-shadow .16s,border-color .16s}
-    .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,27,51,.08);border-color:#d5cfc0}
+    .res-bar{font-size:.82rem;color:var(--muted);font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:15px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:17px;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .16s,box-shadow .16s}
+    .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,27,51,.08)}
     .c-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
     .tag{font-size:.66rem;font-weight:800;text-transform:uppercase;padding:3px 8px;border-radius:6px;letter-spacing:.5px}
     .tag.essilor{background:#e0f2fe;color:#0369a1}.tag.zeiss{background:#dbeafe;color:#1d4ed8}.tag.shamir{background:#ffe4e6;color:#be123c}
     .tag.provedoptic{background:#fef3c7;color:#92400e}.tag.nueva_era{background:#ccfbf1;color:#0f766e}
     .tag.cat{background:#f4f2ec;color:#57534e}
     .c-edit{border:1px solid var(--line);background:#faf9f6;border-radius:8px;padding:3px 8px;font-size:.72rem;font-weight:600;cursor:pointer;color:var(--muted)}
-    .c-edit:hover{color:var(--navy);border-color:var(--navy)}
-    .c-title{font-size:1.02rem;font-weight:800;color:var(--navy);margin-top:6px}
+    .c-title{font-size:1.01rem;font-weight:800;color:var(--navy);margin-top:6px}
     .c-sub{font-size:.81rem;font-weight:600;color:var(--gold);margin-top:2px}
     .c-rng{font-size:.73rem;color:var(--muted);margin-top:3px}
     .opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
-    .opt-p{border:1px solid var(--line);background:#faf9f6;color:var(--text);padding:5px 10px;border-radius:8px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .12s}
-    .opt-p:hover{border-color:var(--navy)}
+    .opt-p{border:1px solid var(--line);background:#faf9f6;color:var(--text);padding:5px 9px;border-radius:8px;font-size:.72rem;font-weight:600;cursor:pointer}
     .opt-p.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-    .c-cost{display:flex;justify-content:space-between;background:var(--green-bg);border:1px solid var(--green-line);border-radius:9px;padding:6px 10px;font-size:.73rem;margin-bottom:9px}
-    .c-cost strong{color:var(--green)}
+    .c-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--green-bg);border:1px solid var(--green-line);border-radius:10px;padding:8px 10px;font-size:.73rem;margin-bottom:9px}
+    .c-cost-grid div span{display:block;color:var(--muted);font-size:.67rem}
+    .c-cost-grid div strong{color:var(--navy);font-size:.82rem}
+    .c-cost-grid .cc-full{grid-column:1/-1;display:flex;justify-content:space-between;padding-top:4px;border-top:1px dashed var(--green-line)}
+    .c-cost-grid .cc-full strong{color:var(--green)}
     .c-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #f1efe8}
     .c-price-lbl{font-size:.69rem;color:var(--muted);display:block;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
     .c-price{font-size:1.34rem;font-weight:800;color:var(--navy)}
-    .c-add{background:var(--navy);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s}
+    .c-add{background:var(--navy);color:#fff;border:none;padding:10px 16px;border-radius:10px;font-weight:700;font-size:.82rem;cursor:pointer}
     .c-add:hover{background:var(--gold)}
 
     .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow-x:auto}
-    table.tbl{width:100%;border-collapse:collapse;font-size:.84rem}
-    .tbl th{background:#faf9f6;color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
-    .tbl td{padding:11px 14px;border-bottom:1px solid #f4f2ec;vertical-align:middle}
-    .tbl select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:.78rem;font-weight:600;max-width:185px;background:#fff}
+    table.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+    .tbl th{background:#faf9f6;color:var(--muted);font-size:.71rem;text-transform:uppercase;letter-spacing:.4px;text-align:left;padding:11px 12px;border-bottom:1px solid var(--line)}
+    .tbl td{padding:10px 12px;border-bottom:1px solid #f4f2ec;vertical-align:middle}
+    .tbl select{padding:6px 8px;border:1px solid var(--line);border-radius:8px;font-size:.77rem;font-weight:600;max-width:175px;background:#fff}
+    .raw-chip{display:inline-flex;align-items:center;gap:5px;background:#faf9f6;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin:2px;font-size:.74rem}
+    .raw-chip strong{color:var(--navy)}
 
-    /* COTIZACIÓN ELEGANTE PARA EL PACIENTE */
     .quote-card{width:100%;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(14,27,51,.07);position:sticky;top:84px}
     .q-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:13px;margin-bottom:14px;border-bottom:1px solid var(--line)}
     .q-head h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.42rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:8px}
@@ -118,7 +101,7 @@
     .q-clr{border:none;background:none;color:var(--red);font-size:.81rem;font-weight:700;cursor:pointer}
     .q-patient{width:100%;padding:10px 13px;border:1.5px solid var(--line);border-radius:11px;font-size:.9rem;font-weight:600;color:var(--navy);background:#faf9f6;margin-bottom:12px;outline:none}
     .q-patient:focus{border-color:var(--gold);background:#fff}
-    .q-list{max-height:255px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+    .q-list{max-height:250px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
     .q-empty{text-align:center;padding:26px 14px;background:#faf9f6;border:1.5px dashed #d5cfc0;border-radius:14px;color:var(--muted);font-size:.86rem;line-height:1.55}
     .q-item{background:#faf9f6;border:1px solid var(--line);border-radius:13px;padding:12px 13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
     .q-item-name{font-size:.91rem;font-weight:800;color:var(--navy)}
@@ -128,10 +111,8 @@
     .q-step{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:2px}
     .q-step button{width:24px;height:24px;border:none;background:#f4f2ec;border-radius:6px;font-weight:800;cursor:pointer;font-size:.9rem;color:var(--navy)}
     .q-step span{min-width:18px;text-align:center;font-size:.83rem;font-weight:800}
-
     .q-extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
     .q-ext-btn{border:1px solid var(--line);background:#faf9f6;color:var(--navy);padding:8px;border-radius:10px;font-size:.78rem;font-weight:700;cursor:pointer;text-align:center}
-    .q-ext-btn:hover{border-color:var(--gold);background:#fff}
     .q-drawer{display:none;background:#faf9f6;border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:12px}
     .q-drawer.open{display:block}
     .qc-row{display:grid;grid-template-columns:1fr 95px;gap:6px;margin-bottom:6px}
@@ -139,39 +120,31 @@
     .qc-go{width:100%;background:var(--navy);color:#fff;border:none;border-radius:8px;padding:8px;font-weight:700;font-size:.82rem;cursor:pointer}
     .rx-g{display:grid;grid-template-columns:28px repeat(4,1fr);gap:4px;align-items:center;margin-bottom:5px;font-size:.74rem}
     .rx-g input{width:100%;padding:5px;border:1px solid var(--line);border-radius:6px;text-align:center;font-size:.78rem;background:#fff}
-
     .disc-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;background:var(--gold-soft);border:1px solid #e6d7b8;border-radius:12px;padding:9px 11px;margin-bottom:12px}
     .disc-bar span{font-size:.76rem;font-weight:700;color:#8a6a2f}
     .disc-controls{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
     .d-chip{border:1px solid #e6d7b8;background:#fff;color:var(--navy);font-size:.74rem;font-weight:700;padding:4px 9px;border-radius:999px;cursor:pointer}
-    .d-chip:hover{border-color:var(--gold);color:var(--gold)}
     .d-in{width:64px;padding:4px 6px;border:1px solid #e6d7b8;border-radius:8px;font-size:.8rem;font-weight:700;text-align:center;background:#fff}
     .d-sel{padding:4px 6px;border:1px solid #e6d7b8;border-radius:8px;font-size:.78rem;font-weight:700;background:#fff}
-
     .patient-total-box{background:linear-gradient(135deg,#0e1b33,#1b3563);color:#fff;border-radius:15px;padding:15px 17px;margin-bottom:12px;border-bottom:3px solid var(--gold)}
     .pt-row{display:flex;justify-content:space-between;font-size:.87rem;color:#cbd5e1;margin-bottom:4px}
     .pt-grand{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16)}
     .pt-grand span:first-child{font-size:.96rem;font-weight:700;color:#f3e5c8}
     .pt-grand strong{font-size:1.7rem;font-weight:800;letter-spacing:.3px}
-
     .int-box{background:var(--green-bg);border:1px solid var(--green-line);border-radius:11px;padding:9px 12px;margin-bottom:12px;font-size:.78rem}
     .int-box.loss{background:var(--red-bg);border-color:#fecaca}
     .int-r{display:flex;justify-content:space-between;margin-bottom:2px;color:#334155}
     .int-p{display:flex;justify-content:space-between;font-size:.93rem;font-weight:800;color:var(--green);margin-top:4px;padding-top:4px;border-top:1px solid rgba(0,0,0,.08)}
     .int-box.loss .int-p{color:var(--red)}
-
     .q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .qb{padding:11px;border:none;border-radius:11px;font-weight:700;font-size:.84rem;cursor:pointer;color:#fff;transition:opacity .15s}
-    .qb:hover{opacity:.92}
+    .qb{padding:11px;border:none;border-radius:11px;font-weight:700;font-size:.84rem;cursor:pointer;color:#fff}
     .qb.copy{background:#2a4365}.qb.pdf{background:var(--navy)}.qb.wa{background:var(--wa);grid-column:1/-1;font-size:.9rem;padding:12px}
     body.client-mode .internal-only{display:none!important}
-
     .modal-bg{display:none;position:fixed;inset:0;background:rgba(14,27,51,.55);backdrop-filter:blur(4px);z-index:60;align-items:center;justify-content:center;padding:16px}
     .modal-bg.open{display:flex}
     .modal{background:#fff;border-radius:20px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:22px;box-shadow:0 24px 48px rgba(0,0,0,.22)}
     .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
     .m-btn{border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:8px;font-size:.79rem;font-weight:600;cursor:pointer}
-    .m-btn:hover{border-color:var(--navy)}
     .fg{display:grid;gap:11px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
     .fi label{display:block;font-size:.76rem;font-weight:700;color:var(--muted);margin-bottom:4px}
     .fi input,.fi select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:.87rem}
@@ -180,7 +153,6 @@
     .m-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
     .btn-sv{background:var(--navy);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-weight:700;cursor:pointer}
     .btn-dl{background:var(--red-bg);color:var(--red);border:none;padding:10px 14px;border-radius:9px;font-weight:700;cursor:pointer}
-
     .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:10px 20px;border-radius:999px;font-size:.85rem;font-weight:700;box-shadow:0 10px 25px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:all .22s ease;z-index:80}
     .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
     .mob-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--navy);color:#fff;padding:11px 16px;justify-content:space-between;align-items:center;z-index:40;box-shadow:0 -4px 12px rgba(0,0,0,.2)}
@@ -204,11 +176,10 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <!-- Carga automáticamente logo.png de GitHub o tu logo subido en Ajustes, con respaldo SVG exacto -->
         <div class="logo-slot" id="headerLogoSlot"></div>
         <div class="brand-meta">
           <div class="brand-heritage">Cuernavaca · Desde 1992</div>
-          <div class="brand-sub" id="modeSubtitle">Vista Equipo • Costos, IVA y Ganancia</div>
+          <div class="brand-sub" id="modeSubtitle">Vista Equipo • Costos s/IVA, c/IVA y Ganancia</div>
         </div>
       </div>
       <div class="top-actions">
@@ -227,7 +198,7 @@
       </div>
       <div class="search-hero">
         <span class="s-ico">🔍</span>
-        <input type="text" id="searchInput" placeholder="Buscar lente, marca, material, tratamiento o SKU (ej. Varilux, ClearMind, Biofinity, Transitions)..." />
+        <input type="text" id="searchInput" placeholder="Buscar lente, marca, material, tratamiento o SKU (ej. Varilux, ClearMind, Biofinity, CR-39)..." />
         <button class="s-clr" id="clearSearchBtn" onclick="clearSearch()">✕</button>
       </div>
       <span class="hub-label">1. Selecciona el Laboratorio</span>
@@ -245,6 +216,7 @@
           <div class="view-sw">
             <button class="v-btn active" id="btnViewCards" onclick="setViewMode('cards')">🗂️ Tarjetas</button>
             <button class="v-btn" id="btnViewList" onclick="setViewMode('list')">📋 Lista</button>
+            <button class="v-btn internal-only" id="btnViewRaw" onclick="setViewMode('raw')" title="Precios exactos sin IVA tal como vienen en tus archivos">📄 Sin IVA</button>
           </div>
         </div>
       </div>
@@ -313,7 +285,6 @@
     <button onclick="toggleMobileQuote()">Ver Cotización</button>
   </div>
 
-  <!-- Modal Ajustes + Logo -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
       <div class="m-head"><h3>⚙️ Ajustes, Logotipo y Respaldo</h3><button class="m-btn" onclick="closeSettingsModal()">✕</button></div>
@@ -370,7 +341,7 @@
 
   <script>
     const LABS=[{id:"Todos",dot:"#0e1b33"},{id:"Essilor",dot:"#0284c7"},{id:"Zeiss",dot:"#1d4ed8"},{id:"Shamir",dot:"#dc2626"},{id:"Provedoptic",dot:"#d97706"},{id:"Nueva Era",dot:"#0f766e"},{id:"Visual Optic",dot:"#7c3aed"},{id:"Quintin",dot:"#475569"}];
-    const STORAGE_KEY="optica_catalogo_v4", CONFIG_KEY="optica_config_v3", LOGO_KEY="optica_logo_v1";
+    const STORAGE_KEY="optica_catalogo_v5", CONFIG_KEY="optica_config_v3", LOGO_KEY="optica_logo_v1";
     let _autoId=1;
     const item=(lab,cat,name,variant,range,prices)=>({id:_autoId++,lab,category:cat,name,variant,range,prices});
     const C=(nl,pr,sa,rk,ep,op,sin)=>{const o={};if(nl!=null)o["Crizal Natural Look"]=nl;if(pr!=null)o["Crizal Prevencia"]=pr;if(sa!=null)o["Crizal Sapphire HR"]=sa;if(rk!=null)o["Crizal Rock"]=rk;if(ep!=null)o["Crizal Easy Pro"]=ep;if(op!=null)o["Optikot"]=op;if(sin!=null)o["Sin AR"]=sin;return o;};
@@ -386,7 +357,7 @@
       const addN=(c,n,v,r,p)=>pushU("Nueva Era",c,n,v,r,typeof p==="number"?{"Precio (+10%)":ne(p)}:Object.fromEntries(Object.entries(p).map(([k,val])=>[k,ne(val)])));
       const grp=(fn,cat,name,rows)=>rows.forEach(([v,r,p])=>fn(cat,name,v,r,p));
 
-      // ESSILOR
+      // 1. ESSILOR RX (Exacto al PDF Págs 2-10)
       grp(addE,"Progresivos","Varilux XR pro",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(10412.6,10359.6,10359.6,10199.6,10037.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:7179.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8352.6,8299.6,8299.6,8139.6,7977.8)]]);
       grp(addE,"Progresivos","Varilux XR track",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(6212.6,6159.6,6159.6,5999.6,5837.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(6512.6,6459.6,6459.6,6299.6,6137.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(9612.6,9559.6,9559.6,9399.6,9237.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:6419.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4552.6,4499.6,4499.6,4339.6,4177.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5112.6,5059.6,5059.6,4899.6,4737.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8012.6,7959.6,7959.6,7799.6,7637.8)]]);
       grp(addE,"Progresivos","Varilux XR design",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8152.6,8099.6,8099.6,7939.6,7777.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:5779.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4112.6,4059.6,4059.6,3899.6,3737.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4612.6,4559.6,4559.6,4399.6,4237.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7812.6,7759.6,7759.6,7599.6,7437.8)]]);
@@ -491,7 +462,7 @@
         ["Terminadas","Terminadas KODAK City","Mid Index 1.56 / Airwear 1.59 • Blanco","Disp +4 a -6 | Cil -2",{"Mid Index 1.56":379.8,"Airwear 1.59":439.8}]
       ].forEach(d=>addE(...d));
 
-      // ZEISS
+      // 2. ZEISS 2026 (Exacto ambos PDFs)
       const zR={"1.74":"Esf -20 a +16 | Cil -6 | Comb 20D","1.67":"Esf -12 a +8 | Cil -6 | Comb 12D","1.6":"Esf -10 a +6 | Cil -6 | Comb 10D","1.59":"Esf -10 a +6 | Cil -6 | Comb 10D","1.5":"Esf -7 a +6 | Cil -4 | Comb 6D"};
       const z4List=(nm,rows)=>rows.forEach(([i,d,a,b,c,e])=>addZ("Progresivos",nm,`${i} ${d}`,`${zR[i]} | Add +0.75 a ${i==="1.5"?"+3":"+4"}`,Z4(a,b,c,e)));
       const z2List=(cat,nm,k1,k2,addTxt,rows)=>rows.forEach(([i,d,a,b])=>addZ(cat,nm,`${i} ${d}`,zR[i]+addTxt,Z2(a,b,k1,k2)));
@@ -566,7 +537,7 @@
         ["1.5 PhotoFusion X • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2086,"Light 3D":1917,"Light D":1335}],["1.5 PhotoFusion X • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2059,"Light 3D":1890,"Light D":1308}]
       ]);
 
-      // SHAMIR + CBD
+      // 3. SHAMIR + EXCEL CBD (Exactos)
       addS("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blanco DRIVER MOON","Esf -8 a +6 | Cil -6 | Add +0.75 a +3.50",{"AR Glacier Expression":6669,"AR Glacier Expression + Tinte":6739});
       addS("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blue Zero DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":6785});
       addS("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Polarizado DRIVER SUN","Esf -8 a +6 | Cil -6",{"AR Glacier SUN":8255});
@@ -610,44 +581,51 @@
       [["991068053","AR HD Blue Armour",569],["991069053","AR HD Green Armour",399],["991044053","Biselado + Ranurado",105],["991048053","Biselado + Ranurado + Abrillantado / Facetado",135],["991033053","Biselado 3 Piezas",169],["991046053","Biselado 3 Piezas + Abrillantado / Facetado",209],["991031053","Biselado Completo",85],["991049053","Biselado Completo + Abrillantado / Facetado",105],["111110053","F. Top 28 CR-39 W (Blanco)",325],["111119053","F. Top 28 CR-39 W (Blanco) Terminado",135],["280201053","F. Top 28 Poly Plus W (Blanco)",779],["294400053","Progresivo HD Element CR-39 Blue Zero",705],["294413053","Progresivo HD Element CR-39 Photo Graph Café",1699],["294417053","Progresivo HD Element CR-39 Photo Graph Gris",1699],["294401053","Progresivo HD Element CR-39 W (Blanco)",619],["294405053","Progresivo HD Element Poly Plus Blue Zero",1239],["294421053","Progresivo HD Element Poly Plus Photo Graph Café",1965],["294425053","Progresivo HD Element Poly Plus Photo Graph Gris",1965],["294408053","Progresivo HD Element Poly Plus W (Blanco)",1199],["132929053","V. Sencillo Poly Plus Blue zero Procesado",589],["132931053","V. Sencillo Poly Plus Blue Zero Terminado",275],["280601053","V. Sencillo Poly Plus Blue Zero Term. AR HD Blue Armour",639],["103006053","V. Sencillo Poly Plus Photo Graph Café",1345],["103007053","V. Sencillo Poly Plus Photo Graph Gris",1345],["280105053","V. Sencillo Poly Plus W (Blanco) Procesado",495],["280102053","V. Sencillo Poly Plus W (Blanco) Terminado",209],["280602053","V. Sencillo Poly Plus W (Blanco) Term. AR HD Green Armour",275]]
         .forEach(([sku,desc,pr])=>addS("Básicos Digitales (CBD)",desc,"Lista Básicos Digital 2026 (CBD-BASICOS)",`SKU: ${sku}`,{CBD:pr}));
 
-      // PROVEDOPTIC
+      // 4. PROVEDOPTIC (100% EXACTO A: PDF 8/8/2024 + Seto Óptico Material Genérico + Vision Plus / Blue Block)
       [
-        ["Terminadas","CR-39 W (Blanco)","ND 1.499 • Visión Sencilla","0 a ±6 / -6.25 a -10 / 4D / 6D",{"2D (±6.00)":26,"Esf -6.25 a -10":40,"Cyl 4D (PDF)":52,"Cyl 4D (VP)":60,"Cyl 6D (PDF)":90,"Cyl 6D (VP)":100,"Seto Rx2 4D":56,"Seto Rx3 6D":108}],
-        ["Terminadas","CR-39 AR","ND 1.499 • Visión Sencilla","0.00 a ±6.00 / -0.25 a -2.00",50],
-        ["Terminadas","CR-39 Flat-Top","ND 1.499 • Bifocal","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2)":48,"W (-3.00)":88,"AR (+3/-2)":90,"AR (-3.00)":130,"W (VP)":46,"Seto W (+)":52,"Seto AR (+)":96,"Seto AR (-)":100}],
-        ["Terminadas","CR-39 Blend (Invisible)","ND 1.499 • Bifocal Invisible","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 / -3)":48,"AR (+3/-2)":90,"AR (-3.00)":130,"Seto W (+)":56,"Seto W (-)":60,"Seto AR (+)":98,"Seto AR (-)":100}],
-        ["Terminadas","CR-39 Progresivo Corto","ND 1.499 • Progresivo","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2)":130,"W (-3.00)":170,"AR (+3/-2)":150,"AR (-2.25/-3)":190,"Max AR":190,"Seto Short W":150,"Seto Short AR":174}],
-        ["Terminadas","1.56 Hi-Index AR","ND 1.566 • Visión Sencilla","0 a -8 / +0.25 a +6 | Alta Esf y Cil",{"2D":49,"2D (Seto)":54,"4D":110,"6D":140,"Esf +6.25~+8":120,"Esf -8.25~-10":120,"Esf -8.25~-15":136,"Esf -10.25~-14":190,"Esf -14.25~-16":230,"Esf -15.25~-20":190,"Esf -16.25~-20":250,"2D -10/-2D":120,"2D -15/-2D":250,"4D -8/-4D":180,"4D -10/-4D":190,"4D -14/-4D":300,"4D -15/-4D":310,"6D -8/-6D":260,"6D -10/-6D":250,"6D -15/-6D":310}],
-        ["Terminadas","1.56 Hi-Index Tintable HC","ND 1.566 • Blanco Tintable","0.00 a -8.00 / +0.25 a +6.00 | -2.00",49],
-        ["Terminadas","1.56 Flat-Top / Invisible / Prog Pro-Plus","ND 1.566 • AR","(-)2.00 a (+)3.00 / Add +1 a +3",{"Flat-Top AR":95,"Invisible AR":95,"Progresivo Pro-Plus AR":170}],
-        ["Terminadas","1.56 Super Hi-Index AR","Seto Óptico • Alta graduación","-10.00 / -2.00 a -4.00",{"1era (-10/-2)":140,"Rx2 (-8/-4)":210}],
-        ["Terminadas","1.591 Policarbonato Blanco (HC/W)","ND 1.591 • Visión Sencilla","0.00 a -6.00 / +4.00",{"W (VP 2D)":80,"HC 2D":90,"W 2° 4D":220,"HC 4D":230,"HC 6D":270,"W 3° 6D":300,"Seto W 1era":98,"Seto W 2da":260}],
-        ["Terminadas","1.591 Policarbonato AR","ND 1.591 • Visión Sencilla","0.00 a -8.00 / +4.00",{"AR 2D (VP)":100,"AR 2D (PDF)":104,"AR 2D (Seto)":120,"AR 4D":240,"AR 6D":280,"AR 3° (VP)":340,"Seto AR Rx2":300,"Seto AR Rx3":372}],
-        ["Terminadas","1.591 Poly Photo (Fotocromático)","ND 1.591 • Foto AR / HMC","0.00 a -6.00 / +4/+6",{"2D AR":350,"2D HMC (Seto)":398,"4D AR":470,"4D HMC (Seto)":489,"6D AR":560,"6D HMC (Seto)":639}],
-        ["Terminadas","1.591 Poly Flat-Top","ND 1.591 • Bifocal","+3.00 / -2.00 Add +3.00",{"HC":190,"AR":196,"W (VP)":220,"AR (VP)":240,"Seto HC":220,"Seto HMC":240,"Photo AR":740}],
-        ["Terminadas","1.591 Poly Progresivo Corto","ND 1.591 • Progresivo","+3.00 / -2.00 Add +3.00",{"HC":370,"AR":390,"W (VP)":460,"AR (VP)":480,"Seto HC/HMC":446,"Photo AR":640,"Seto Photo HC":704,"Seto Photo HMC":724}],
-        ["Terminadas","1.556 Photo Blanco / Café / Colores","ND 1.556 • Fotocromático","Visión Sencilla",{"W (VP 2D)":120,"HC 2D":140,"AR 2D (VP)":130,"AR 2D (PDF)":160,"Café AR":160,"W 2° 4D":210,"AR 2° 4D":220,"AR 4D":280,"HC 4D":270,"HC 6D":310,"AR 6D (-6/+4)":330,"AR 6D (+6)":370,"Esf -8":150,"Esf -10 (VP)":340,"Esf -15":390,"Esf -20":430,"Colores AR":210,"Desvanecido AR":230}],
-        ["Terminadas","1.556 Photo Flat-Top / Blend / Prog","ND 1.556 • Fotocromático","+3.00 / -2.00 / -3.00 Add +3.00",{"FT W (VP)":250,"FT HC":270,"FT AR (VP)":270,"FT AR":290,"FT HC (-3)":310,"Blend HC":270,"Blend AR (VP)":270,"Blend AR":290,"Prog W (VP)":330,"Prog AR (VP)":350,"Prog Corto HC":340,"Prog Corto HC (-3)":380,"Prog Corto AR":360,"Prog Corto AR (-3)":400}],
-        ["Terminadas","1.523 Photo Cristal","ND 1.523 • Cristal Mineral","Monofocal y Flat-Top",{"Monofocal ±2D":120,"Monofocal -4D/+4D":130,"Monofocal -6D":140,"Flat-Top":270}],
-        ["Terminadas","1.56 Anti Blue Ray / Blue Block","ND 1.56 • Luz Azul AR / SHMC","Terminados 2D / 4D / 6D y Altas Esf.",{"2D ECO":90,"AR Azul 2D":110,"SHMC 2D":120,"2D PDF":150,"4D ECO":150,"AR Azul 4D":170,"SHMC 4D":180,"6D ECO":190,"AR Azul 6D":220,"SHMC 6D":240,"4D PDF":290,"6D PDF":320,"SHMC -10/2D":190,"SHMC -14/2D":440,"SHMC -8/4D":280,"SHMC -10/4D":440,"SHMC -8/6D":460,"SHMC -10/6D":520,"Seto AR 1era":260,"Seto AR Rx2":320,"Seto AR Rx3":460}],
-        ["Terminadas","1.56 Anti Blue Ray Photo","ND 1.56 • Luz Azul + Foto","2D / 4D / 6D Return y Spin",{"Return AR Azul 2D":220,"Return SHMC 2D":240,"2D ECO":250,"2D PDF":320,"Return AR Azul 4D":320,"4D ECO":380,"Spin SHMC 2D":400,"4D PDF":420,"4D Serie B":460,"Return SHMC 4D":480,"6D ECO":490,"Return SHMC 6D":500,"Spin SHMC 4D":520,"6D PDF":530,"Colores AR Azul":500}],
-        ["Terminadas","1.56 Anti Blue Ray FT / Blend / Prog","ND 1.56 • Luz Azul","+3.00 / -2.00 Add +3.00",{"FT AR Azul":180,"Blend AR Azul":180,"FT SHMC":200,"Blend SHMC":200,"FT PDF":220,"Blend PDF":220,"Prog AR Azul":270,"Prog PDF":270,"Prog Pro-Plus SHMC":300,"Foto FT Return":320,"Foto Inv Return":320,"Foto FT PDF":350,"Foto Prog Return":360,"Foto Prog Pro-Plus":440,"Foto Prog PDF":570,"Seto FT":310,"Seto Prog":388,"Seto Prog Foto":672}],
-        ["Terminadas","1.56 Anti Blue Ray Multienfoque / G9","ND 1.56 • Seto Óptico","Material G9 y Multienfoque",{"G9 Foto AR 2D":180,"G9 Foto AR 4D":230,"G9 Foto AR 6D":240,"G9 FT Foto AR":240,"G9 Prog Foto AR":280,"Multienfoque Rx1":300,"Multienfoque Rx2":360}],
-        ["Terminadas","1.591 Poly Anti Blue Ray","ND 1.591 • Luz Azul AR / SHMC","2D / 4D / 6D y Foto",{"AR Azul 2D":150,"SHMC 2D":160,"2D PDF":170,"AR Azul 4D":170,"SHMC 4D":280,"4D PDF":300,"6D PDF":340,"SHMC 6D":460,"Foto SHMC 2D":500,"Foto SHMC 2D (BB)":540,"Foto SHMC 4D":590,"Foto SHMC 4D (BB)":660,"Prog SHMC":600,"Prog Corto AR":510,"Prog Foto AR":760}],
-        ["Terminadas","Trivex / 1.60 MR-8 / 1.67 / 1.74 Blue Ray","Alto Índice y Especiales • Luz Azul","2D / 4D / 6D y -20D",{"1.60 PC 1era":336,"1.60 PC Rx2":416,"1.60 MR-8 2D":310,"1.60 MR-8 4D":440,"1.60 MR-8 Foto 2D":800,"1.60 MR-8 Foto 4D":900,"Trivex Foto 1era":414,"Trivex Foto Rx2":498,"1.67 2D":390,"1.67 1era (Seto)":480,"1.67 4D":510,"1.67 MR-7 -15D":510,"1.67 6D":590,"1.67 Rx2 (Seto)":600,"1.67 -20D/2D":710,"1.74 Alta Refracción":868}],
-        ["Terminadas","Productos Nuevos Especiales (Seto)","1.67 Asf / MR8 / Polarizados","Stock especial",{"Foto de Colores":168,"1.60 MR8 Filtro Amarillo-Verde":208,"Miopía Polarizada":248,"1.67 Asférico 80mm":318}],
-        ["Terminadas","1.49 Solar Tintable / Polarizado","ND 1.49 • Solar Neutro","4 colores y espejo",{"Solar Tintable":60,"Polarizado Neutro":260,"Polarizado c/Espejo":330,"Polarizado Plano (VP)":350}],
-        ["Bases","Base 1.49 CR-39","Bases para laboratorio","Plana / B200 a B1000",{"Blanco (Seto)":66,"Blanco":70,"AR (VP)":130,"Flat-Top W":76,"Flat-Top W B.Plano":100,"Flat-Top W (B2/B8)":106,"Flat-Top W (Alt)":136,"Flat-Top AR":106,"Flat-Top HMC":120,"Flat-Top HMC (B2/B8)":150,"Flat-Top AR B.Plano":160,"Blend W":76,"Blend W (B2/B8)":106,"Blend AR":102,"Blend HMC":120,"Blend HMC B8":150,"Prog S/C W":160,"Prog S/C W (B2/B8)":170,"Prog S/C W (+350)":190,"Prog Normal W":170,"Prog S/C AR":180,"Prog Normal AR":190,"Prog S/C AR (B1/B7)":190,"Prog S/C AR (+350)":210}],
-        ["Bases","Base 1.56 Hi-Index","Bases para laboratorio","Plana / B200 a B1000",{"Blanco":90,"HC":100,"AR (Seto)":110,"AR":130,"FT / Inv AR":130,"Prog Pro-Plus HCT":200,"Prog Pro-Plus AR":220,"Prog S/C Max AR":220}],
-        ["Bases","Base 1.67 / 1.74 Alto Índice","Bases para laboratorio","0, 2, 4, 6, 8, 10",{"1.67 AR":620,"1.74 Especial":1258,"1.74 HC":2230,"1.74 AR":2415}],
-        ["Bases","Base 1.591 Policarbonato","Bases para laboratorio","Plana / B200 a B1000",{"W (VP)":150,"AR (PDF)":150,"AR (VP)":170,"W (Seto)":172,"AR (Seto)":196,"FT HC":190,"FT AR":200,"FT W (VP)":240,"FT AR (VP)":260,"FT HC (Seto)":290,"FT HMC (Seto)":310,"Prog Corto HC":380,"Prog Corto AR":400,"Prog W (VP)":440,"Prog HC (Seto)":450,"Prog AR (VP)":460,"Prog HMC (Seto)":810,"Foto AR":460,"Foto HC (Seto)":520,"Foto HMC (Seto)":540,"Foto W (VP)":560,"Foto AR (VP)":580,"Foto Prog S/C AR":640,"Foto W Spin":700,"Foto AR Spin":760,"Foto FT AR":740,"Foto Prog HC/HMC (Seto)":815,"Polarizado":1300}],
-        ["Bases","Base 1.556 Photo (Fotocromático)","Bases para laboratorio","Plana / B200 a B1000",{"Foto W (VP)":280,"Foto HC":300,"Foto AR":310,"Foto Colores AR":370,"Foto Desvanecido AR":390,"Foto FT W":320,"Foto FT HC":330,"Foto FT AR":350,"Foto FT HC (+350)":430,"Foto FT AR (+350)":450,"Foto Blend W":320,"Foto Blend HC":330,"Foto Blend AR":350,"Foto Prog W":350,"Foto Prog AR":370,"Foto Prog HC":380,"Foto Prog AR (PDF)":390,"Foto Prog Colores AR":460,"Foto Prog HC (+350)":480,"Foto Prog AR (+350)":490,"Foto 1.60 Spin":930,"Foto 1.67 Spin":1300,"Foto 1.74 HC Spin":2970,"Foto 1.74 AR Spin":3160}],
-        ["Bases","Base 1.523 Photo Cristal","Bases Cristal Mineral","B400/B600 Add +3.00",{"Flat-Top":250}],
-        ["Bases","Base Anti Blue Ray / Blue Block","Bases Luz Azul","Plana / B50 a B1000",{"1.56 SHMC / AR Azul":190,"1.56 AR (PDF)":240,"1.56 FT / Inv AR Azul":260,"1.56 FT / Inv SHMC":280,"1.56 Prog AR Azul":300,"1.56 AR (Seto)":300,"1.56 Multienfoque":320,"1.56 Prog SHMC":340,"1.56 FT (Seto)":370,"1.56 Prog Max Vision":440,"1.56 Foto Return":480,"1.56 Foto SHMC":500,"1.56 Foto FT/Inv":540,"1.56 Foto Spin":700,"1.56 Foto Colores":620,"1.56 Foto Prog Max Vision":714,"1.59 Poly HC":220,"1.59 Poly SHMC/AR Azul":240,"1.59 Poly FT AR":370,"1.59 Poly Foto":580,"1.59 Poly Prog":600,"1.59 Poly Foto SHMC":700,"1.59 Poly Foto Prog W":760,"1.59 Poly Foto Prog AR":800,"Trivex Foto AR":524,"1.60 PC AR":420,"1.60 MR-8 HC":580,"1.60 MR-8 SHMC":620,"1.60 Foto Spin":1115,"1.67 AR (Seto)":640,"1.67 MR-8 HC":700,"1.67 AR (PDF)":730,"1.67 MR-8 SHMC":740,"1.67 Foto (PDF)":930,"1.67 Foto Spin":1490,"1.74 AR":2150,"1.74 HC":2510,"1.74 SHMC":2700,"1.74 Foto HC Spin":3250,"1.74 Foto SHMC Spin":3450,"1.56 G9 Foto AR":240,"1.56 G9 FT Foto AR":280,"1.56 G9 Prog Foto AR":320}],
-        ["Bases","Base 1.49 Solar / Polarizada","Bases Solares","B200/B400/B600",{"Solar Polarizada":360,"Solar Polarizada + Espejo":400,"Polarizada (VP)":440,"Polarizada + Espejo (VP)":615,"Flat-Top Polarizado":700,"Prog Polarizado Gris":800,"Prog Polarizado (PDF)":900,"Foto Colores (Seto)":258,"Miopía Polarizada (Seto)":338}]
+        // CR-39 Terminados (PDF 1-17, VP, Seto)
+        ["Terminadas","CR-39 W (Blanco)","ND 1.499 • Visión Sencilla","0.00 a ±6.00 | -6.25 a -10 | Cyl 4D / 6D",{"2D (±6.00)":26,"Esf -6.25 a -10 (PDF)":40,"Esf 6.25 a 10 (Seto)":56,"Cyl 4D (PDF)":52,"Cyl 4D (Seto)":56,"Cyl 4D (VP)":60,"Cyl 6D (PDF)":90,"Cyl 6D (VP)":100,"Cyl 6D (Seto)":108}],
+        ["Terminadas","CR-39 AR","ND 1.499 • Visión Sencilla (Seto)","0.00 a ±6.00 / -0.25 a -2.00",50],
+        ["Terminadas","CR-39 Flat-Top","ND 1.499 • Bifocal","+3.00 / -2.00 / -3.00 Add +3.00",{"W (VP)":46,"W (+3/-2 PDF)":48,"W (Seto +/-)":52,"W (-3.00 PDF)":88,"AR (+3/-2 PDF)":90,"AR (+ Seto)":96,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
+        ["Terminadas","CR-39 Blend (Invisible)","ND 1.499 • Bifocal Invisible","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 y -3 PDF)":48,"W (VP)":48,"W (+ Seto)":56,"W (- Seto)":60,"AR (+3/-2 PDF)":90,"AR (+ Seto)":98,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
+        ["Terminadas","CR-39 Progresivo Corto / W 14mm","ND 1.499 • Progresivo","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 PDF/VP)":130,"W Short (Seto)":150,"W (-3.00 PDF)":170,"AR (+3/-2 PDF)":150,"AR Short (Seto)":174,"AR (-2.25/-3 PDF)":190,"Max AR (PDF)":190}],
+        // Hi-Index 1.566 Terminados (PDF 37-48, VP, Seto)
+        ["Terminadas","1.56 Hi-Index AR","ND 1.566 • Visión Sencilla","0 a -8 / +0.25 a +6 | Esf y Cil Altos",{"2D (PDF/VP)":49,"2D (Seto)":54,"4D (PDF/VP)":110,"4D (Seto)":112,"6D (PDF)":140,"6D (VP)":150,"6D (Seto)":166,"Esf +6.25~+8 (VP)":120,"Esf +6.25~+8 (Seto)":180,"Esf +8.25~+10 (Seto)":208,"Esf -8.25~-10 (VP)":120,"Esf -8.25~-10 (Seto)":138,"Esf -8.25~-15 (PDF)":136,"Esf -10.25~-14 (VP)":190,"Esf -10.25~-16 (Seto)":158,"Esf -14.25~-16 (VP)":230,"Esf -15.25~-20 (PDF)":190,"Esf -16.25~-20 (VP)":250,"Esf -16.25~-20 (Seto)":204,"5da -10.25~-18/-2D (Seto)":276,"6da -10.25~-18/-4D (Seto)":350,"2D -10/-2D (PDF)":120,"2D -15/-2D (PDF)":250,"4D -8/-4D (VP)":180,"4D -10/-4D (PDF)":190,"4D -10/-4D (Seto)":214,"4D -10/-4D (VP)":240,"4D -14/-4D (VP)":300,"4D -15/-4D (PDF)":310,"6D -8/-6D (VP)":260,"6D -10/-6D (PDF)":250,"6D -10/-6D (VP)":340,"6D -15/-6D (PDF)":310}],
+        ["Terminadas","1.56 Hi-Index Tintable HC","ND 1.566 • Blanco Tintable (PDF)","0.00 a -8.00 / +0.25 a +6.00 | -2.00",49],
+        ["Terminadas","1.56 Flat-Top / Invisible / Prog Pro-Plus","ND 1.566 • AR (Vision Plus)","(-)2.00 a (+)3.00 / Add +1 a +3",{"Flat-Top AR":95,"Invisible AR":95,"Progresivo Pro-Plus AR":170}],
+        ["Terminadas","Super Hi-Index AR (Seto)","Seto Óptico • Alta graduación","0.00 a -10.00 / -2.00 a -4.00",{"1era (-10/-2)":140,"Rx2 (-8/-4)":210}],
+        // Poly 1.591 Terminados (PDF 51-65, VP, Seto)
+        ["Terminadas","1.591 Policarbonato Blanco (HC/W)","ND 1.591 • Visión Sencilla","0.00 a -6.00 / +4.00",{"W (VP 2D)":80,"HC 2D (PDF)":90,"W 1era (Seto)":98,"W 2° 4D (VP)":220,"HC 4D (PDF)":230,"W 2da (Seto)":260,"HC 6D (PDF)":270,"W 3° 6D (VP)":300}],
+        ["Terminadas","1.591 Policarbonato AR","ND 1.591 • Visión Sencilla","0.00 a -8.00 / +4.00",{"AR 2D (VP)":100,"AR 2D (PDF)":104,"AR 1era (Seto)":120,"AR 4D (PDF/VP)":240,"AR 6D (PDF)":280,"AR Rx2 (Seto)":300,"AR 3° 6D (VP)":340,"AR Rx3 (Seto)":372}],
+        ["Terminadas","1.591 Photo Policarbonato AR","ND 1.591 • Fotocromático (PDF)","0.00 a -6.00 / +4.00/+6.00",{"2D AR":350,"4D AR":470,"6D AR":560}],
+        ["Terminadas","1.591 Poly Flat-Top","ND 1.591 • Bifocal","+3.00 / -2.00 Add +3.00",{"HC (PDF)":190,"AR (PDF)":196,"W (VP)":220,"AR (VP)":240,"Photo AR (PDF)":740}],
+        ["Terminadas","1.591 Poly Progresivo Corto","ND 1.591 • Progresivo","+3.00 / -2.00 Add +3.00",{"HC (PDF)":370,"AR (PDF)":390,"W (VP)":460,"AR (VP)":480,"Photo AR (PDF)":640}],
+        // Photo 1.556 Terminados (PDF 74-95, VP)
+        ["Terminadas","1.556 Photo Blanco / Café / Colores","ND 1.556 • Fotocromático","Visión Sencilla",{"W (VP 2D)":120,"AR 2D (VP)":130,"HC 2D (PDF)":140,"AR 2D (PDF)":160,"Café AR (PDF)":160,"W 2° 4D (VP)":210,"AR 2° 4D (VP)":220,"Colores AR (PDF/VP)":210,"Colores AR (VP -4/2)":220,"Desvanecido AR (PDF)":230,"Esf -8 (PDF)":150,"Esf -10 (VP)":340,"Esf -15 (PDF)":390,"Esf -20 (PDF)":430,"HC 4D (PDF)":270,"AR 4D (PDF)":280,"HC 6D (PDF)":310,"AR 6D (-6/+4 PDF)":330,"AR 3° 6D (VP)":340,"AR 6D (+4.25/+6 PDF)":370}],
+        ["Terminadas","1.556 Photo Flat-Top / Blend / Prog","ND 1.556 • Fotocromático","+3.00 / -2.00 / -3.00 Add +3.00",{"FT W (VP)":250,"FT HC (PDF)":270,"FT AR (VP)":270,"FT AR (PDF)":290,"FT HC (-3 PDF)":310,"Blend HC (PDF)":270,"Blend AR (VP)":270,"Blend AR (PDF)":290,"Prog Pro-Plus W (VP)":330,"Prog Pro-Plus AR (VP)":350,"Prog Corto HC (PDF)":340,"Prog Corto HC (-3 PDF)":380,"Prog Corto AR (PDF)":360,"Prog Corto AR (-3 PDF)":400}],
+        // Cristal 1.523 (PDF 111-113)
+        ["Terminadas","1.523 Photo Cristal","ND 1.523 • Cristal Mineral (PDF)","Monofocal y Flat-Top",{"Monofocal -2/-2 o +2/-2":120,"Monofocal -4/-2 o +4/-2":130,"Monofocal -6/-2":140,"Flat-Top":270}],
+        // Blu Ray & Blue Block (PDF 114-139, VP/BB)
+        ["Terminadas","1.56 Anti Blue Ray / Blue Block","ND 1.56 • Luz Azul AR / SHMC","2D / 4D / 6D y Altas Esf.",{"2D ECO (PDF)":90,"AR Azul 2D (BB)":110,"SHMC 2D (BB)":120,"2D (PDF)":150,"4D ECO (PDF)":150,"AR Azul 4D (BB)":170,"SHMC 4D (BB)":180,"6D ECO (PDF)":190,"AR Azul 6D (BB)":220,"SHMC 6D (BB)":240,"4D (PDF)":290,"6D (PDF)":320,"SHMC -10/2D":190,"SHMC -14/2D":440,"SHMC -8/4D":280,"SHMC -10/4D":440,"SHMC -8/6D":460,"SHMC -10/6D":520}],
+        ["Terminadas","1.56 Photo Anti Blue Ray","ND 1.56 • Luz Azul + Foto","2D / 4D / 6D, ECO, Return y Spin",{"Return AR Azul 2D":220,"Return SHMC 2D":240,"2D ECO (PDF)":250,"2D (PDF)":320,"Return AR Azul 4D":320,"4D ECO (PDF)":380,"Spin SHMC 2D":400,"4D (PDF)":420,"4D Serie B (PDF)":460,"Return SHMC 4D":480,"Return AR Azul 3°":480,"6D ECO (PDF)":490,"Return SHMC 6D":500,"Colores Spin AR Azul":500,"Spin SHMC 4D":520,"6D (PDF)":530}],
+        ["Terminadas","1.56 Anti Blue Ray FT / Blend / Prog","ND 1.56 • Luz Azul","+3.00 / -2.00 Add +3.00",{"FT AR Azul":180,"Blend AR Azul":180,"FT SHMC":200,"Blend SHMC":200,"FT (PDF)":220,"Blend (PDF)":220,"Prog AR Azul":270,"Prog Corto (PDF)":270,"Prog Pro-Plus SHMC":300,"Foto FT Return AR Azul":320,"Foto Inv Return AR Azul":320,"Foto FT Return SHMC":340,"Foto Inv Return SHMC":340,"Foto FT (PDF)":350,"Foto Prog Return AR Azul":360,"Foto Prog Pro-Plus SHMC":440,"Foto Prog Corto (PDF)":570}],
+        ["Terminadas","1.591 Poly Anti Blue Ray","ND 1.591 • Luz Azul AR / SHMC","2D / 4D / 6D y Foto",{"AR Azul 2D":150,"SHMC 2D":160,"2D (PDF)":170,"AR Azul 4D":170,"SHMC 4D":280,"4D (PDF)":300,"6D (PDF)":340,"SHMC 6D":460,"Foto AR 2D (PDF)":500,"Foto SHMC 2D (BB)":540,"Foto AR 4D (PDF)":590,"Foto SHMC 4D (BB)":660,"Prog Corto AR (PDF)":510,"Prog SHMC (BB)":600,"Prog Corto Foto AR (PDF)":760}],
+        ["Terminadas","1.60 MR-8 / 1.67 Anti Blue Ray","Alto Índice • Luz Azul","2D / 4D / 6D y -20D",{"1.60 MR-8 2D":310,"1.60 MR-8 4D":440,"1.60 MR-8 Foto 2D":800,"1.60 MR-8 Foto 4D":900,"1.67 2D (PDF)":390,"1.67 4D (PDF)":510,"1.67 MR-7 -15D (BB)":510,"1.67 6D (PDF)":590,"1.67 -20D/2D (PDF)":710}],
+        // Solar (PDF 154-156, VP)
+        ["Terminadas","1.49 Solar Tintable / Polarizado","ND 1.49 • Solar Neutro","4 colores, polarizado y espejo",{"Solar Tintable (PDF)":60,"Polarizado Neutro (PDF)":260,"Polarizado c/Espejo (PDF)":330,"Polarizado Plano (VP)":350}],
+
+        // BASES PROVEDOPTIC (100% Exacto de PDF, Seto y VP/BB)
+        ["Bases","Base 1.49 CR-39","Bases para laboratorio","Plana / B200 a B1000",{"Blanco (Seto)":66,"Blanco (PDF/VP)":70,"AR (VP)":130,"Flat-Top W (PDF/Seto)":76,"Flat-Top W (VP)":80,"Flat-Top W B.Plano (VP)":100,"Flat-Top W B2/B8 (PDF)":106,"Flat-Top W Alt (PDF)":136,"Flat-Top AR (Seto)":106,"Flat-Top AR (VP)":130,"Flat-Top HMC (PDF)":120,"Flat-Top HMC B2/B8 (PDF)":150,"Flat-Top AR B.Plano (VP)":160,"Blend W (PDF)":76,"Blend W (Seto)":78,"Blend W (VP)":80,"Blend W B2/B8 (PDF)":106,"Blend AR (Seto)":102,"Blend HMC (PDF)":120,"Blend HMC B8 (PDF)":150,"Prog S/C W (PDF)":160,"Prog S/C W B2/B8 (PDF)":170,"Prog Short W (Seto)":170,"Prog Normal W (PDF)":170,"Prog S/C W +350 (PDF)":190,"Prog S/C AR (PDF)":180,"Prog S/C AR B1/B7 (PDF)":190,"Prog Normal AR (PDF)":190,"Prog Short AR (Seto)":194,"Prog S/C AR +350 (PDF)":210}],
+        ["Bases","Base 1.56 Hi-Index","Bases para laboratorio","Plana / B200 a B1000",{"Blanco (VP)":90,"HC (PDF)":100,"AR (Seto)":110,"AR (PDF/VP)":130,"FT / Inv AR (VP)":130,"Prog Pro-Plus HCT (VP)":200,"Prog Pro-Plus AR (VP)":220,"Prog S/C Max AR (PDF)":220}],
+        ["Bases","Base 1.67 / 1.74 Alto Índice","Bases Vision Plus","0, 2, 4, 6, 8, 10",{"1.67 AR":620,"1.74 HC":2230,"1.74 AR":2415}],
+        ["Bases","Base 1.591 Policarbonato","Bases para laboratorio","Plana / B200 a B1000",{"W (VP)":150,"AR (PDF)":150,"AR (VP)":170,"W (Seto)":172,"AR (Seto)":196,"FT HC (PDF)":190,"FT AR (PDF)":200,"FT W (VP)":240,"FT AR (VP)":260,"Prog Corto HC (PDF)":380,"Prog Corto AR (PDF)":400,"Prog W (VP)":440,"Prog AR (VP)":460,"Foto AR (PDF)":460,"Foto W (VP)":560,"Foto AR (VP)":580,"Foto Prog W (VP)":620,"Foto Prog S/C AR (PDF)":640,"Foto Prog AR (VP)":660,"Foto W Spin (VP)":700,"Foto AR Spin (VP)":760,"Foto FT AR (PDF)":740,"Polarizado (VP)":1300}],
+        ["Bases","Base 1.556 Photo (Fotocromático)","Bases para laboratorio","Plana / B200 a B1000",{"Foto W (VP)":280,"Foto HC (PDF)":300,"Foto AR (VP)":300,"Foto AR (PDF)":310,"Foto Colores AR (PDF)":370,"Foto Colores AR (VP)":380,"Foto Desvanecido AR (PDF)":390,"Foto FT W (VP)":320,"Foto FT HC (PDF)":330,"Foto FT HC B000 (PDF)":360,"Foto FT AR (VP)":340,"Foto FT AR (PDF)":350,"Foto FT HC +350 (PDF)":430,"Foto FT AR +350 (PDF)":450,"Foto Blend W (VP)":320,"Foto Blend HC (PDF)":330,"Foto Blend AR (VP)":340,"Foto Blend AR (PDF)":350,"Foto Prog Pro-Plus W (VP)":350,"Foto Prog Pro-Plus AR (VP)":370,"Foto Prog S/C HC (PDF)":380,"Foto Prog S/C AR (PDF)":390,"Foto Prog Colores AR (VP)":460,"Foto Prog S/C HC +350 (PDF)":480,"Foto Prog S/C AR +350 (PDF)":490,"Foto 1.60 Spin (VP)":930,"Foto 1.67 Spin (VP)":1300,"Foto 1.74 HC Spin (VP)":2970,"Foto 1.74 AR Spin (VP)":3160}],
+        ["Bases","Base 1.523 Photo Cristal","Bases Cristal Mineral (PDF)","B400/B600 Add +3.00",{"Flat-Top":250}],
+        ["Bases","Base Anti Blue Ray / Blue Block","Bases Luz Azul (PDF y Excel BB)","Plana / B50 a B1000",{"1.56 SHMC / AR Azul":190,"1.56 AR (PDF)":240,"1.56 FT / Inv AR Azul":260,"1.56 FT / Inv SHMC":280,"1.56 FT (PDF)":300,"1.56 Blend (PDF)":300,"1.56 Prog AR Azul":300,"1.56 Prog SHMC":340,"1.56 Prog (PDF)":400,"1.56 Foto (PDF)":380,"1.56 Foto Return AR Azul":480,"1.56 Foto Return HC/SHMC":500,"1.56 Foto FT/Inv AR Azul":500,"1.56 Foto Prog AR Azul":500,"1.56 Foto FT (PDF)":510,"1.56 Foto FT/Inv SHMC":540,"1.56 Foto Prog SHMC":540,"1.56 Foto Prog (PDF)":610,"1.56 Foto Colores AR Azul":620,"1.56 Foto Spin SHMC":700,"1.59 Poly HC (BB)":220,"1.59 Poly AR Azul (BB)":220,"1.59 Poly SHMC / PDF":240,"1.59 Poly Foto (PDF)":580,"1.59 Poly Prog (PDF/BB)":600,"1.59 Poly Foto SHMC":700,"1.59 Poly Foto Prog W":760,"1.59 Poly Prog Foto (PDF/BB)":800,"1.60 MR-8 HC":580,"1.60 MR-8 SHMC":620,"1.60 Foto Spin SHMC":1115,"1.67 MR-8 HC":700,"1.67 AR (PDF)":730,"1.67 MR-8 SHMC":740,"1.67 Foto (PDF)":930,"1.67 Foto Spin SHMC":1490,"1.74 AR (PDF)":2150,"1.74 HC (BB)":2510,"1.74 SHMC (BB)":2700,"1.74 Foto HC Spin":3250,"1.74 Foto SHMC Spin":3450}],
+        ["Bases","Base 1.49 Solar / Polarizada","Bases Solares (PDF y VP)","B200/B400/B600",{"Solar Polarizada (PDF)":360,"Solar Polarizada + Espejo (PDF)":400,"Polarizada (VP)":440,"Polarizada + Espejo (VP)":615,"Flat-Top Polarizado (PDF)":700,"Flat-Top Polarizado Gris (VP)":840,"Prog Polarizado Gris (VP)":800,"Prog Polarizado (PDF)":900}]
       ].forEach(d=>addP(...d));
 
-      // NUEVA ERA (+10% AUTOMÁTICO)
+      // 5. DISTRIBUIDORA ÓPTICA NUEVA ERA (+10% AUTOMÁTICO)
       [
         ["Lentes de Contacto","Biofinity (CooperVision)","30 días y noches • 6 pzas","-0.25 a -12.00 / +0.25 a +7.00",560],
         ["Lentes de Contacto","Biofinity Rango Alto (CooperVision)","30 días y noches • 6 pzas","-13.00 a -20.00 / +8.50 a +15.00",600],
@@ -716,292 +694,4 @@
         ["Soluciones y Gotas","Avizor GP / Lacrifresh / Saline","RGP y Lubricantes Avizor","Presentaciones",{"GP Kit":153,"GP Cleaner 30 ml":155,"GP Conditioner 120 ml":165,"GP Multi 240 ml":175,"Contaxine 70 ml":85,"Lacrifresh Cleaning 15 ml":125,"Lacrifresh Moisture 15 ml":160,"Lacrifresh Ocudry":300,"Saline Unidose 30x5":320}],
         ["Soluciones y Gotas","Opticlear Limpiador Líquido","Limpiador de armazones y micas","Por volumen",{"20 ml":16,"40 ml":19,"70 ml":21,"250 ml":65,"1 Litro":110}],
         ["Soluciones y Gotas","ZEISS Limpieza y Antifog","Accesorios de limpieza ZEISS","Original",{"Lens Wipes":85,"Toallas Antifog 30 pzas":90,"Kit Limpieza ZEISS":90,"Solución Limpieza ZEISS":115,"Antifog ZEISS":160}],
-        ["Accesorios y Estuches","Accesorios de Mostrador / Taller","Estuches, cordones y refacciones","Unitarios / Docena",{"Estuche Lente Contacto":7,"Flejes":8,"Estuches Duros":23,"Plaquetas":50,"Tornillos":50,"Cordones (Docena)":70,"Exhibidor 3 Armazones":135,"Exhibidor 4 Armazones":140,"Microfibra Gemma":380,"Microfibra Aidefu":380,"Bolsa Caja de Prueba":490,"Tiras Fluoresceína 100":670,"Tiras Fluoresceína 300":1370}],
-        ["Accesorios y Estuches","Maletas Acordeón Espacio Grande","Exhibición / Vendedor","Por capacidad",{"60 Espacios":1800,"80 Espacios":2100,"100 Espacios":2600,"120 Espacios":2800,"140 Espacios":3100,"180 Espacios":3400,"200 Espacios":3810}],
-        ["Accesorios y Estuches","Maletas Acordeón Espacios Chicos","Exhibición / Vendedor","Por capacidad",{"72 Espacios":1800,"96 Espacios":2100,"120 Espacios":2600}],
-        ["Accesorios y Estuches","Maletas Espacios Grande / Chico","Portafolios","Por capacidad",{"24 Grande":700,"36 Grande":800,"48 Grande":1100,"60 Grande":1600,"72 Grande":1800,"45 Chico":1000,"60 Chico":1600,"75 Chico":1900,"90 Chico":2100,"180 Espacios":3800}],
-        ["Accesorios y Estuches","Charolas y Maletas Tipo Carrito","Exhibición","Modelos",{"Charola 12 Esp Grande":170,"Charola 15 Esp Chico":170,"Charola Extra 18 Vinil":400,"Charola Extra 18 Poliéster":400,"Carrito 6 Charolas 12 Esp":1800,"Carrito 12 Charolas 12 Esp":3500,"Carrito 10 Charolas 15 Esp":3800,"Carrito 10 Charolas 18 Esp":3800}],
-        ["Equipo de Gabinete","Armazones y Cajas de Pruebas","Optometría clínica","Modelos",{"Armazón Prueba Económico":350,"Armazón Prueba Japonés":1100,"Armazón Prueba Titanium":1600,"Caja Progresivos":3250,"Caja Pruebas Chica Aluminio":3800,"Caja Pruebas Chica Madera":4000,"Caja Pruebas Grande Aluminio":5000,"Caja Pruebas Grande Madera":5500}],
-        ["Equipo de Gabinete","Equipos de Medición y Gabinete","Instrumentación clínica","Nueva Era",{"Lámpara Activadora Photo":600,"Ojo Anatómico":1000,"Cartilla Lectura CP-37C":1200,"Extractor Tornillos Armazón":1400,"Luces de Worth Pack":1450,"Pupilómetro Manual":1600,"Reglas Esquioscópicas":1700,"Regla Adaptar Progresivos":1700,"Ojo Esquemático":1700,"Banco Giratorio Gabinete":1800,"Uveómetro UV-100A":2000,"Ventilet":2540,"Lensómetro Portátil":2900,"Pupilómetro Digital":3800,"Mesa Elevación s/Cajón":6000,"Bastones 14 y 16 Armazones":6690,"Lensómetro Manual":6800,"Mesa Elevación c/Cajón":6800}]
-      ].forEach(d=>addN(...d));
-
-      return list;
-    }
-
-    const DEFAULT_CATALOG=buildDefaultCatalog();
-    let catalog=loadCatalog(), config=loadConfig();
-    let selectedLab="Todos", selectedCat="Todos", selectedTech="Todos", searchQuery="";
-    let viewMode=config.viewMode||"cards", selectedTreatment={}, cart=[], isClientMode=false, toastTimer=null;
-
-    function loadCatalog(){try{const s=localStorage.getItem(STORAGE_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length>0)return p;}}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_CATALOG));}
-    const saveCatalogStorage=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(catalog));
-    function loadConfig(){try{const s=localStorage.getItem(CONFIG_KEY);if(s)return{iva:16,factor:2.5,factorBase:"withIva",round:"exact",pin:"1992",viewMode:"cards",...JSON.parse(s)};}catch(e){}return{iva:16,factor:2.5,factorBase:"withIva",round:"exact",pin:"1992",viewMode:"cards"};}
-    const saveConfigStorage=()=>localStorage.setItem(CONFIG_KEY,JSON.stringify(config));
-    const esc=(s)=>String(s??"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-    const fmt=(n)=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
-
-    const SVG_FALLBACK=`<div style="display:flex;align-items:center;gap:11px;"><svg width="78" height="36" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#0e1b33" fill="none" stroke-width="5.2" stroke-linecap="butt"><line x1="0" y1="55" x2="62" y2="55"/><line x1="198" y1="55" x2="260" y2="55"/><path d="M62,55 C86,10 174,10 198,55 C174,100 86,100 62,55 Z" stroke-linejoin="round"/><circle cx="130" cy="55" r="30"/><path d="M130,37 V77 A22,22 0 1,1 152,55 H120"/></g></svg><span style="font-family:'Arial Narrow',Arial,sans-serif;font-weight:700;font-size:1.15rem;letter-spacing:1.4px;color:#0e1b33;">PROFESIONALES ÓPTICOS</span></div>`;
-
-    function renderBrandLogos(){
-      const savedLogo=localStorage.getItem(LOGO_KEY);
-      const src=savedLogo||"logo.png";
-      document.getElementById("headerLogoSlot").innerHTML=`<img src="${esc(src)}" alt="Profesionales Ópticos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;align-items:center;">${SVG_FALLBACK}</div>`;
-    }
-
-    function uploadCustomLogo(e){
-      const f=e.target.files[0];if(!f)return;
-      const r=new FileReader();
-      r.onload=ev=>{localStorage.setItem(LOGO_KEY,ev.target.result);renderBrandLogos();showToast("✓ Logotipo actualizado");};
-      r.readAsDataURL(f);e.target.value="";
-    }
-    function clearCustomLogo(){localStorage.removeItem(LOGO_KEY);renderBrandLogos();showToast("Logo restaurado a logo.png / SVG");}
-
-    function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);}
-
-    function calcPricing(costNoIva){
-      const ivaRate=(Number(config.iva)||0)/100, factor=Number(config.factor)||1, costWithIva=costNoIva*(1+ivaRate);
-      let publicPrice=(config.factorBase==="withIva"?costWithIva:costNoIva)*factor;
-      if(config.round==="10")publicPrice=Math.round(publicPrice/10)*10;
-      else if(config.round==="50")publicPrice=Math.round(publicPrice/50)*50;
-      const profit=publicPrice-costWithIva;
-      return{costNoIva,costWithIva,publicPrice,profit,marginPct:publicPrice>0?(profit/publicPrice)*100:0};
-    }
-
-    function matchesTech(p,tech){
-      if(tech==="Todos")return true;
-      const text=`${p.name} ${p.variant} ${Object.keys(p.prices||{}).join(" ")}`.toLowerCase();
-      if(tech==="Blanco")return text.includes("blanco")||text.includes(" w ")||text.includes("(blanco)")||text.includes("cr-39 w");
-      if(tech==="Blue")return text.includes("blue")||text.includes("luz azul")||text.includes("prevencia")||text.includes("eyezen")||text.includes("no reflex");
-      if(tech==="Foto")return text.includes("transitions")||text.includes("photofusion")||text.includes("photo")||text.includes("fotocrom")||text.includes("xtractive")||text.includes("color touch")||text.includes("tgns")||text.includes("g9");
-      if(tech==="Polarizado")return text.includes("polariz")||text.includes("xperio")||text.includes("adaptivesun")||text.includes("drivewear")||text.includes("sun")||text.includes("solar")||text.includes("espej");
-      return true;
-    }
-
-    function renderLabTabs(){
-      const counts={};LABS.forEach(l=>counts[l.id]=l.id==="Todos"?catalog.length:catalog.filter(p=>p.lab===l.id).length);
-      const vis=isClientMode?LABS.filter(l=>counts[l.id]>0):LABS;
-      if(!vis.some(l=>l.id===selectedLab))selectedLab="Todos";
-      document.getElementById("labTabs").innerHTML=vis.map(l=>`<button class="lab-card-btn ${l.id===selectedLab?'active':''}" onclick="setLab('${esc(l.id)}')"><span class="lab-dot" style="background:${l.id===selectedLab?'#b8924a':l.dot}"></span><span>${esc(l.id)}</span><span class="lab-cnt">(${counts[l.id]})</span></button>`).join("");
-    }
-
-    function renderCatTabs(){
-      const base=selectedLab==="Todos"?catalog:catalog.filter(p=>p.lab===selectedLab);
-      const cats=["Todos",...new Set(base.map(p=>p.category))];
-      if(!cats.includes(selectedCat))selectedCat="Todos";
-      document.getElementById("catTabs").innerHTML=cats.map(c=>`<button class="cat-pill ${c===selectedCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("");
-    }
-
-    function setLab(l){selectedLab=l;selectedCat="Todos";renderLabTabs();renderCatTabs();renderProducts();}
-    function setCat(c){selectedCat=c;renderCatTabs();renderProducts();}
-    function setTech(t){selectedTech=t;renderProducts();}
-    function selectTreatment(id,t){selectedTreatment[id]=t;renderProducts();}
-    function setViewMode(m){viewMode=m;config.viewMode=m;saveConfigStorage();document.getElementById("btnViewCards").classList.toggle("active",m==="cards");document.getElementById("btnViewList").classList.toggle("active",m==="list");renderProducts();}
-    function clearSearch(){searchQuery="";document.getElementById("searchInput").value="";document.getElementById("clearSearchBtn").style.display="none";renderProducts();}
-    function resetFilters(){selectedLab="Todos";selectedCat="Todos";selectedTech="Todos";document.getElementById("techSelect").value="Todos";clearSearch();renderLabTabs();renderCatTabs();renderProducts();}
-
-    function renderProducts(){
-      const q=searchQuery.toLowerCase().trim();
-      const filtered=catalog.filter(p=>{
-        if(selectedLab!=="Todos"&&p.lab!==selectedLab)return false;
-        if(selectedCat!=="Todos"&&p.category!==selectedCat)return false;
-        if(!matchesTech(p,selectedTech))return false;
-        if(!q)return true;
-        return p.name.toLowerCase().includes(q)||p.variant.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.lab.toLowerCase().includes(q)||(p.range||"").toLowerCase().includes(q)||Object.keys(p.prices||{}).join(" ").toLowerCase().includes(q);
-      });
-      document.getElementById("resultsCount").textContent=`Mostrando ${filtered.length} opción(es) en ${selectedLab==="Todos"?"todos los laboratorios":selectedLab}`;
-      const wrap=document.getElementById("catalogContainer");
-      if(filtered.length===0){
-        wrap.innerHTML=`<div style="background:#fff;padding:32px;border-radius:18px;text-align:center;border:1px solid var(--line);"><p style="color:var(--muted);margin-bottom:12px;">No encontramos productos con esos filtros.</p><button class="m-btn" onclick="resetFilters()">Mostrar todo</button> ${!isClientMode?`<button class="c-add" style="margin-left:6px;" onclick="openModal(null,'${esc(selectedLab==='Todos'?'Visual Optic':selectedLab)}')">+ Agregar producto</button>`:''}</div>`;
-        return;
-      }
-      if(viewMode==="list"){
-        wrap.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Producto</th><th>Opción</th><th class="internal-only">Costo c/IVA</th><th class="internal-only">Ganancia</th><th>Precio Público</th><th></th></tr></thead><tbody>${filtered.map(p=>{
-          const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-          const calc=calcPricing(Number(p.prices[act]||0)), lc=p.lab.toLowerCase().replace(/\s+/g,"_");
-          return`<tr><td><span class="tag ${esc(lc)}">${esc(p.lab)}</span><strong style="display:block;margin-top:3px;color:var(--navy);">${esc(p.name)}</strong><span style="font-size:.76rem;color:var(--muted);">${esc(p.variant)}</span></td><td>${treats.length>1?`<select onchange="selectTreatment(${p.id},this.value)">${treats.map(t=>`<option value="${esc(t)}" ${t===act?'selected':''}>${esc(t)}</option>`).join("")}</select>`:`<span style="font-size:.78rem;color:var(--muted);">${esc(act)}</span>`}</td><td class="internal-only" style="color:var(--muted);">${fmt(calc.costWithIva)}</td><td class="internal-only" style="color:var(--green);font-weight:700;">+${fmt(calc.profit)}</td><td><strong style="font-size:1.05rem;color:var(--navy);">${fmt(calc.publicPrice)}</strong></td><td style="white-space:nowrap;"><button class="c-add" style="padding:7px 12px;font-size:.78rem;" onclick="addToCart(${p.id},'${esc(act)}')">+ Cotizar</button><button class="c-edit internal-only" style="margin-left:4px;" onclick="openModal(${p.id})">✏️</button></td></tr>`;
-        }).join("")}</tbody></table></div>`;
-        return;
-      }
-      wrap.innerHTML=`<div class="grid">${filtered.map(p=>{
-        const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-        const calc=calcPricing(Number(p.prices[act]||0)), lc=p.lab.toLowerCase().replace(/\s+/g,"_");
-        return`<article class="card"><div><div class="c-head"><div><span class="tag ${esc(lc)}">${esc(p.lab)}</span> <span class="tag cat">${esc(p.category)}</span></div><button class="c-edit internal-only" onclick="openModal(${p.id})">✏️ Editar</button></div><h3 class="c-title">${esc(p.name)}</h3><div class="c-sub">${esc(p.variant)}</div>${p.range?`<div class="c-rng">${esc(p.range)}</div>`:""}${treats.length>1?`<div class="opts">${treats.map(t=>`<button class="opt-p ${t===act?'active':''}" onclick="selectTreatment(${p.id},'${esc(t)}')">${esc(t)}</button>`).join("")}</div>`:`<div style="font-size:.74rem;color:var(--muted);margin-top:6px;">Opción: <strong>${esc(act)}</strong></div>`}</div><div><div class="c-cost internal-only"><span>Lab c/IVA: ${fmt(calc.costWithIva)}</span><strong>Ganas +${fmt(calc.profit)} (${calc.marginPct.toFixed(0)}%)</strong></div><div class="c-foot"><div><span class="c-price-lbl">Precio al Público</span><span class="c-price">${fmt(calc.publicPrice)}</span></div><button class="c-add" onclick="addToCart(${p.id},'${esc(act)}')">+ Cotizar</button></div></div></article>`;
-      }).join("")}</div>`;
-    }
-
-    function addToCart(pid,tName){
-      const p=catalog.find(x=>x.id===pid);if(!p)return;
-      const uid=`${pid}__${tName}`, ex=cart.find(i=>i.uid===uid);
-      if(ex)ex.qty+=1; else cart.push({uid,productId:pid,lab:p.lab,name:p.name,variant:p.variant,treatment:tName,costNoIva:Number(p.prices[tName]||0),qty:1,isCustom:false});
-      renderQuote();showToast(`✓ Agregado: ${p.name}`);
-    }
-    function addCustomItemToCart(){
-      const name=document.getElementById("qcName").value.trim(), price=parseFloat(document.getElementById("qcPrice").value);
-      if(!name||isNaN(price)||price<0)return showToast("⚠️ Escribe un nombre y precio válido");
-      cart.push({uid:`custom_${Date.now()}`,productId:null,lab:"Óptica",name,variant:"Concepto directo",treatment:"Público",customPublic:price,costNoIva:0,qty:1,isCustom:true});
-      document.getElementById("qcName").value="";document.getElementById("qcPrice").value="";document.getElementById("qcBox").classList.remove("open");
-      renderQuote();showToast(`✓ Sumado: ${name}`);
-    }
-    function changeQty(uid,d){const i=cart.findIndex(x=>x.uid===uid);if(i===-1)return;cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderQuote();}
-    function clearQuote(){cart=[];["clientName","discountVal","odEsf","odCil","odEje","odAdd","oiEsf","oiCil","oiEje","oiAdd","rxDip"].forEach(id=>document.getElementById(id).value="");renderQuote();showToast("Cotización limpia");}
-    function setQuickDisc(pct){document.getElementById("discountType").value="pct";document.getElementById("discountVal").value=pct===0?"":pct;renderQuote();}
-
-    function getRxSummary(){
-      const v=id=>document.getElementById(id).value.trim(), od=[v("odEsf"),v("odCil"),v("odEje"),v("odAdd")], oi=[v("oiEsf"),v("oiCil"),v("oiEje"),v("oiAdd")], dip=v("rxDip");
-      if(od.every(x=>!x)&&oi.every(x=>!x)&&!dip)return null;
-      return{od,oi,dip};
-    }
-
-    function getQuoteSummary(){
-      let publicSub=0,totalCostNoIva=0,totalCostWithIva=0,count=0;
-      const enriched=cart.map(it=>{
-        if(it.isCustom){publicSub+=it.customPublic*it.qty;count+=it.qty;return{...it,unitPublic:it.customPublic,linePublic:it.customPublic*it.qty};}
-        const prod=catalog.find(p=>p.id===it.productId), live=prod&&prod.prices[it.treatment]!==undefined?Number(prod.prices[it.treatment]):it.costNoIva;
-        const c=calcPricing(live);publicSub+=c.publicPrice*it.qty;totalCostNoIva+=c.costNoIva*it.qty;totalCostWithIva+=c.costWithIva*it.qty;count+=it.qty;
-        return{...it,unitPublic:c.publicPrice,linePublic:c.publicPrice*it.qty};
-      });
-      const dt=document.getElementById("discountType").value, raw=Math.max(0,Number(document.getElementById("discountVal").value)||0);
-      const discAmt=dt==="pct"?publicSub*(Math.min(100,raw)/100):Math.min(publicSub,raw), finalTotal=Math.max(0,publicSub-discAmt), profit=finalTotal-totalCostWithIva;
-      return{items:enriched,count,publicSub,discAmt,finalTotal,totalCostNoIva,totalCostWithIva,profit,marginPct:finalTotal>0?(profit/finalTotal)*100:0};
-    }
-
-    function renderQuote(){
-      const s=getQuoteSummary(), box=document.getElementById("quoteItems");
-      box.innerHTML=s.items.length===0
-        ?`<div class="q-empty"><strong>Cotización vacía</strong><br/>Selecciona un producto de la lista y toca <strong>+ Cotizar</strong> para presentarlo aquí con claridad.</div>`
-        :s.items.map(i=>`<div class="q-item"><div style="flex:1;min-width:0;"><div class="q-item-name">${esc(i.name)}</div><div class="q-item-sub">${esc(i.lab)} • ${esc(i.treatment)}</div></div><div class="q-item-right"><div class="q-item-price">${fmt(i.linePublic)}</div><div class="q-step"><button onclick="changeQty('${esc(i.uid)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.uid)}',1)">+</button></div></div></div>`).join("");
-      document.getElementById("qPillCount").textContent=s.count;
-      document.getElementById("qPublicSub").textContent=fmt(s.publicSub);
-      document.getElementById("qDiscAmt").textContent="-"+fmt(s.discAmt);
-      document.getElementById("discRow").style.display=s.discAmt>0?"flex":"none";
-      document.getElementById("qFinalTotal").textContent=fmt(s.finalTotal);
-      document.getElementById("qIvaPctLabel").textContent=config.iva;
-      document.getElementById("qCostNoIva").textContent=fmt(s.totalCostNoIva);
-      document.getElementById("qCostWithIva").textContent=fmt(s.totalCostWithIva);
-      document.getElementById("qProfit").textContent=`${s.profit>=0?'+':''}${fmt(s.profit)} (${s.marginPct.toFixed(1)}%)`;
-      document.getElementById("internalSummary").classList.toggle("loss",s.items.length>0&&s.profit<=0);
-      document.getElementById("mobileCount").textContent=s.count;
-      document.getElementById("mobileTotal").textContent=fmt(s.finalTotal);
-    }
-
-    function buildCustomerMessage(){
-      const s=getQuoteSummary();if(s.items.length===0)return null;
-      const client=document.getElementById("clientName").value.trim(), rx=getRxSummary();
-      let msg=`👓 *PROFESIONALES ÓPTICOS — COTIZACIÓN*\n`;
-      if(client)msg+=`👤 Paciente: ${client}\n`;
-      if(rx){msg+=`📝 Graduación: OD(${rx.od.join(" / ")}) | OI(${rx.oi.join(" / ")})`;if(rx.dip)msg+=` | DIP: ${rx.dip}`;msg+=`\n`;}
-      msg+=`--------------------------\n`;
-      s.items.forEach(i=>{msg+=`• ${i.qty}x ${i.name} (${i.variant} - ${i.treatment}): ${fmt(i.linePublic)}\n`;});
-      msg+=`--------------------------\n`;
-      if(s.discAmt>0)msg+=`Subtotal: ${fmt(s.publicSub)}\nDescuento: -${fmt(s.discAmt)}\n`;
-      msg+=`*TOTAL A PAGAR: ${fmt(s.finalTotal)}*\n\n📍 Av. Cuauhtémoc 53, Local 5, Col. Amatitlán, Cuernavaca, Mor.\n📞 777 318 5434 | 💬 WhatsApp: 777 442 4455\n🌐 www.examendelavista.com.mx`;
-      return msg;
-    }
-
-    function copyQuote(){const msg=buildCustomerMessage();if(!msg)return showToast("⚠️ Agrega al menos un producto");navigator.clipboard.writeText(msg).then(()=>showToast("✓ Cotización copiada")).catch(()=>showToast("No se pudo copiar"));}
-    function sendWhatsApp(){const msg=buildCustomerMessage();if(!msg)return showToast("⚠️ Agrega al menos un producto");window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank");}
-
-    function printQuote(){
-      const s=getQuoteSummary();if(s.items.length===0)return showToast("⚠️ Agrega al menos un producto");
-      const client=document.getElementById("clientName").value.trim()||"Público en General", rx=getRxSummary();
-      const today=new Date().toLocaleDateString("es-MX",{year:"numeric",month:"long",day:"numeric"});
-      const savedLogo=localStorage.getItem(LOGO_KEY)||"logo.png";
-      document.getElementById("printArea").innerHTML=`
-        <div class="p-head">
-          <div style="display:flex;align-items:center;gap:14px;">
-            <img src="${esc(savedLogo)}" style="max-height:58px;width:auto;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <div style="display:none;align-items:center;">${SVG_FALLBACK}</div>
-          </div>
-          <div class="p-info"><strong>COTIZACIÓN</strong><br/>Fecha: ${esc(today)}<br/>Paciente: <strong>${esc(client)}</strong></div>
-        </div>
-        ${rx?`<div class="p-rx"><strong>Receta / Graduación:</strong><br/>OD: Esf ${esc(rx.od[0]||'-')} | Cil ${esc(rx.od[1]||'-')} | Eje ${esc(rx.od[2]||'-')} | Add ${esc(rx.od[3]||'-')}<br/>OI: Esf ${esc(rx.oi[0]||'-')} | Cil ${esc(rx.oi[1]||'-')} | Eje ${esc(rx.oi[2]||'-')} | Add ${esc(rx.oi[3]||'-')}${rx.dip?` &nbsp;|&nbsp; DIP: ${esc(rx.dip)}`:''}</div>`:''}
-        <table class="p-table"><thead><tr><th>Cant.</th><th>Descripción</th><th>P. Unitario</th><th>Importe</th></tr></thead><tbody>${s.items.map(i=>`<tr><td>${i.qty}</td><td><strong>${esc(i.name)}</strong><br/><small>${esc(i.variant)} — ${esc(i.treatment)}</small></td><td>${fmt(i.unitPublic)}</td><td><strong>${fmt(i.linePublic)}</strong></td></tr>`).join("")}</tbody></table>
-        <div class="p-totals"><div><span>Subtotal:</span><span>${fmt(s.publicSub)}</span></div>${s.discAmt>0?`<div><span>Descuento:</span><span>-${fmt(s.discAmt)}</span></div>`:''}<div class="p-grand"><span>Total:</span><span>${fmt(s.finalTotal)}</span></div></div>
-        <div class="p-foot">Av. Cuauhtémoc 53, Local 5, Col. Amatitlán, CP 62410, Cuernavaca, Morelos.<br/>Tel: 777 318 5434 / 777 314 5034 • WhatsApp: 777 442 4455 • www.examendelavista.com.mx<br/>Precios en moneda nacional sujetos a cambio sin previo aviso.</div>`;
-      window.print();
-    }
-
-    function toggleClientMode(){
-      if(isClientMode&&config.pin){const e=prompt("Ingresa el PIN para volver a Vista Equipo:");if(e===null)return;if(e.trim()!==String(config.pin).trim())return showToast("❌ PIN incorrecto");}
-      isClientMode=!isClientMode;document.body.classList.toggle("client-mode",isClientMode);
-      const btn=document.getElementById("modeToggleBtn"),sub=document.getElementById("modeSubtitle");
-      btn.textContent=isClientMode?"🔒 Vista Equipo":"👁️ Modo Cliente";btn.classList.toggle("client-on",isClientMode);
-      sub.textContent=isClientMode?"Modo Cliente • Mostrador (costos ocultos)":"Vista Equipo • Costos, IVA y Ganancia";
-      renderLabTabs();renderProducts();showToast(isClientMode?"👁️ Modo Cliente activado":"🔓 Vista Equipo activada");
-    }
-
-    function toggleMobileQuote(){document.getElementById("quotePanel").classList.toggle("open");}
-    function openSettingsModal(){document.getElementById("settingsModal").classList.add("open");}
-    function closeSettingsModal(){document.getElementById("settingsModal").classList.remove("open");showToast("✓ Ajustes guardados");}
-
-    function openModal(productId=null,defaultLab="Essilor"){
-      const modal=document.getElementById("productModal"),container=document.getElementById("priceOptionsContainer");container.innerHTML="";
-      if(productId!==null){
-        const p=catalog.find(x=>x.id===productId);if(!p)return;
-        document.getElementById("modalTitle").textContent="Editar Producto";document.getElementById("editId").value=p.id;
-        document.getElementById("fLab").value=p.lab;document.getElementById("fCat").value=p.category;document.getElementById("fName").value=p.name;
-        document.getElementById("fVariant").value=p.variant;document.getElementById("fRange").value=p.range||"";
-        document.getElementById("btnDeleteProduct").style.display="inline-block";
-        Object.entries(p.prices).forEach(([k,v])=>addPriceOptionRow(k,v));
-      }else{
-        document.getElementById("modalTitle").textContent="Agregar Nuevo Producto";document.getElementById("editId").value="";
-        document.getElementById("fLab").value=defaultLab;document.getElementById("fCat").value=selectedCat!=="Todos"?selectedCat:"Progresivos";
-        document.getElementById("fName").value="";document.getElementById("fVariant").value="";document.getElementById("fRange").value="";
-        document.getElementById("btnDeleteProduct").style.display="none";addPriceOptionRow("Antirreflejante / Único","");
-      }
-      modal.classList.add("open");
-    }
-    function closeModal(){document.getElementById("productModal").classList.remove("open");}
-    function addPriceOptionRow(name="",price=""){
-      const r=document.createElement("div");r.className="opt-r";
-      r.innerHTML=`<input type="text" class="opt-name" placeholder="Tratamiento / Opción" value="${esc(name)}" required /><input type="number" step="0.01" min="0" class="opt-price" placeholder="Precio s/IVA" value="${esc(price)}" required /><button type="button" class="opt-del" onclick="this.parentElement.remove()">✕</button>`;
-      document.getElementById("priceOptionsContainer").appendChild(r);
-    }
-    function saveProduct(e){
-      e.preventDefault();const idVal=document.getElementById("editId").value,pricesObj={};
-      document.querySelectorAll("#priceOptionsContainer .opt-r").forEach(r=>{const k=r.querySelector(".opt-name").value.trim(),v=parseFloat(r.querySelector(".opt-price").value);if(k&&!isNaN(v))pricesObj[k]=v;});
-      if(Object.keys(pricesObj).length===0)return showToast("⚠️ Agrega al menos un precio");
-      const data={id:idVal?Number(idVal):Date.now(),lab:document.getElementById("fLab").value,category:document.getElementById("fCat").value.trim(),name:document.getElementById("fName").value.trim(),variant:document.getElementById("fVariant").value.trim(),range:document.getElementById("fRange").value.trim(),prices:pricesObj};
-      if(idVal){const i=catalog.findIndex(x=>x.id===Number(idVal));if(i!==-1)catalog[i]=data;}else{catalog.unshift(data);selectedLab=data.lab;}
-      saveCatalogStorage();closeModal();renderLabTabs();renderCatTabs();renderProducts();renderQuote();showToast("✓ Producto guardado");
-    }
-    function deleteProduct(){
-      const idVal=Number(document.getElementById("editId").value);if(!idVal||!confirm("¿Eliminar este producto?"))return;
-      catalog=catalog.filter(x=>x.id!==idVal);saveCatalogStorage();closeModal();renderLabTabs();renderCatTabs();renderProducts();renderQuote();showToast("Producto eliminado");
-    }
-    function exportCatalog(){
-      const blob=new Blob([JSON.stringify(catalog,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-      a.href=url;a.download=`profesionales_opticos_precios_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("✓ Lista exportada");
-    }
-    function importCatalog(e){
-      const f=e.target.files[0];if(!f)return;const r=new FileReader();
-      r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(!Array.isArray(p))throw new Error();catalog=p;saveCatalogStorage();renderLabTabs();renderCatTabs();renderProducts();renderQuote();closeSettingsModal();showToast(`✓ Se importaron ${catalog.length} productos`);}catch{showToast("❌ Archivo JSON inválido");}};
-      r.readAsText(f);e.target.value="";
-    }
-    function resetCatalog(){
-      if(!confirm("¿Restaurar el catálogo original?"))return;
-      catalog=JSON.parse(JSON.stringify(DEFAULT_CATALOG));saveCatalogStorage();selectedLab="Todos";selectedCat="Todos";selectedTech="Todos";document.getElementById("techSelect").value="Todos";
-      renderLabTabs();renderCatTabs();renderProducts();renderQuote();closeSettingsModal();showToast("✓ Catálogo restaurado");
-    }
-    function syncConfigUI(){
-      document.getElementById("ivaInput").value=config.iva;document.getElementById("factorInput").value=config.factor;
-      document.getElementById("factorBase").value=config.factorBase;document.getElementById("roundSelect").value=config.round;
-      document.getElementById("pinInput").value=config.pin??"";
-      document.getElementById("btnViewCards").classList.toggle("active",viewMode==="cards");document.getElementById("btnViewList").classList.toggle("active",viewMode==="list");
-    }
-    ["ivaInput","factorInput","factorBase","roundSelect","pinInput"].forEach(id=>{
-      document.getElementById(id).addEventListener("input",()=>{
-        config.iva=parseFloat(document.getElementById("ivaInput").value)||0;config.factor=parseFloat(document.getElementById("factorInput").value)||1;
-        config.factorBase=document.getElementById("factorBase").value;config.round=document.getElementById("roundSelect").value;config.pin=document.getElementById("pinInput").value;
-        saveConfigStorage();renderProducts();renderQuote();
-      });
-    });
-    document.getElementById("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;document.getElementById("clearSearchBtn").style.display=searchQuery?"block":"none";renderProducts();});
-    document.getElementById("discountType").addEventListener("change",renderQuote);
-    document.getElementById("discountVal").addEventListener("input",renderQuote);
-
-    renderBrandLogos();syncConfigUI();renderLabTabs();renderCatTabs();renderProducts();renderQuote();
-  </script>
-</body>
-</html>
-```
+        ["Accesorios y Estuches","Accesorios de Mostrador / Taller","Estuches, cordones y refacciones","Unitarios / Docena",{"Estuche Lente Contacto":7,"Flejes":8,"Estuches Duros":23,"Plaquetas":50,"Tornillos":50,"Cordones (Docena)":70,"Exhibidor 3 Armazones":
