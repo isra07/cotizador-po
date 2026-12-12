@@ -41,15 +41,18 @@
     .search-hero .s-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted);pointer-events:none}
     .search-hero .s-clr{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:var(--line);color:var(--navy);width:24px;height:24px;border-radius:50%;font-size:.72rem;font-weight:700;cursor:pointer;display:none}
     .hub-label{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);margin-bottom:8px;display:block}
-    .labs-grid{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px;scrollbar-width:thin}
+    .labs-grid{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px;scrollbar-width:thin}
     .lab-card-btn{display:flex;align-items:center;gap:7px;white-space:nowrap;border:1px solid var(--line);background:#fff;color:var(--navy);padding:9px 15px;border-radius:10px;font-size:.83rem;font-weight:600;cursor:pointer;transition:all .15s}
     .lab-card-btn:hover{border-color:var(--navy)}
     .lab-card-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
     .lab-cnt{font-size:.72rem;opacity:.68;font-weight:500}
+    .lab-meta-strip{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 12px;margin-bottom:12px;font-size:.76rem;color:var(--muted)}
+    .lab-meta-strip strong{color:var(--navy)}
+    .lab-meta-btn{border:none;background:none;color:var(--gold);font-weight:700;font-size:.76rem;cursor:pointer;text-decoration:underline}
     .subfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid #f1efe8}
     .pills-scroll{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none}
     .pills-scroll::-webkit-scrollbar{display:none}
-    .cat-pill{white-space:nowrap;border:1px solid transparent;background:var(--bg);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:.77rem;font-weight:600;cursor:pointer;transition:all .14s}
+    .cat-pill{white-space:nowrap;border:1px solid transparent;background:var(--bg);color:var(--muted);padding:6px 13px;border-radius:999px;font-size:.77rem;font-weight:600;cursor:pointer}
     .cat-pill:hover{color:var(--navy);border-color:var(--line)}
     .cat-pill.active{background:var(--navy);color:#fff}
     .right-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -61,7 +64,7 @@
     .workspace{max-width:1400px;margin:20px auto;padding:0 20px;display:grid;grid-template-columns:minmax(0,1fr) 395px;gap:22px;align-items:start}
     .workspace>section{min-width:0}
     .res-bar{font-size:.8rem;color:var(--muted);font-weight:500;margin-bottom:12px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:14px}
     .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;transition:border-color .15s,transform .15s}
     .card:hover{border-color:#cbc5b5;transform:translateY(-1px)}
     .c-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -72,9 +75,19 @@
     .c-sub{font-size:.8rem;font-weight:500;color:var(--muted);margin-top:3px}
     .c-rng{font-size:.72rem;color:#9ca3af;margin-top:3px}
     .opts{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
-    .opt-p{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:4px 9px;border-radius:7px;font-size:.72rem;font-weight:600;cursor:pointer;transition:all .12s}
+    .opt-p{border:1px solid var(--line);background:var(--bg);color:var(--text);padding:4px 9px;border-radius:7px;font-size:.72rem;font-weight:600;cursor:pointer}
     .opt-p:hover{border-color:var(--navy)}
     .opt-p.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+    /* Selector sutil de colores */
+    .color-row{margin-top:10px;padding-top:8px;border-top:1px dashed #efede6}
+    .color-lbl{font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
+    .color-lbl strong{color:var(--navy)}
+    .swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+    .sw-btn{width:20px;height:20px;border-radius:50%;border:2px solid rgba(14,27,51,.14);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+    .sw-btn:hover{transform:scale(1.12)}
+    .sw-btn.active{border-color:#fff;box-shadow:0 0 0 2px var(--navy);transform:scale(1.1)}
+
     .c-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.72rem;margin-bottom:10px}
     .c-cost-grid div span{display:block;color:var(--muted);font-size:.66rem}
     .c-cost-grid div strong{color:var(--navy);font-size:.81rem}
@@ -83,14 +96,14 @@
     .c-foot{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid #f1efe8}
     .c-price-lbl{font-size:.67rem;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.6px}
     .c-price{font-size:1.32rem;font-weight:800;color:var(--navy)}
-    .c-add{background:var(--navy);color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:.81rem;cursor:pointer;transition:background .15s}
+    .c-add{background:var(--navy);color:#fff;border:none;padding:9px 16px;border-radius:9px;font-weight:600;font-size:.81rem;cursor:pointer}
     .c-add:hover{background:var(--gold)}
 
     .tbl-wrap{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow-x:auto}
     table.tbl{width:100%;border-collapse:collapse;font-size:.81rem}
     .tbl th{background:var(--bg);color:var(--muted);font-size:.69rem;text-transform:uppercase;letter-spacing:.6px;text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
     .tbl td{padding:11px 13px;border-bottom:1px solid #f1efe8;vertical-align:middle}
-    .tbl select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:.77rem;font-weight:600;max-width:175px;background:#fff}
+    .tbl select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:.76rem;font-weight:600;max-width:170px;background:#fff}
     .raw-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;margin:2px;font-size:.73rem}
     .raw-chip strong{color:var(--navy)}
 
@@ -114,7 +127,6 @@
     .q-step span{min-width:16px;text-align:center;font-size:.8rem;font-weight:700}
     .q-extras{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
     .q-ext-btn{border:1px solid var(--line);background:#fff;color:var(--navy);padding:8px;border-radius:9px;font-size:.77rem;font-weight:600;cursor:pointer;text-align:center}
-    .q-ext-btn:hover{border-color:var(--navy)}
     .q-drawer{display:none;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:12px}
     .q-drawer.open{display:block}
     .qc-row{display:grid;grid-template-columns:1fr 92px;gap:6px;margin-bottom:6px}
@@ -139,8 +151,7 @@
     .int-p{display:flex;justify-content:space-between;font-size:.9rem;font-weight:700;color:var(--green);margin-top:4px;padding-top:4px;border-top:1px solid rgba(0,0,0,.08)}
     .int-box.loss .int-p{color:var(--red)}
     .q-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-    .qb{padding:10px;border-radius:10px;font-weight:600;font-size:.83rem;cursor:pointer;transition:opacity .15s}
-    .qb:hover{opacity:.9}
+    .qb{padding:10px;border-radius:10px;font-weight:600;font-size:.83rem;cursor:pointer}
     .qb.copy{background:#fff;color:var(--navy);border:1px solid var(--line)}
     .qb.pdf{background:var(--navy);color:#fff;border:none}
     .qb.wa{background:var(--wa);color:#fff;border:none;grid-column:1/-1;font-size:.88rem;padding:11px;font-weight:700}
@@ -148,12 +159,16 @@
 
     .modal-bg{display:none;position:fixed;inset:0;background:rgba(14,27,51,.5);backdrop-filter:blur(3px);z-index:60;align-items:center;justify-content:center;padding:16px}
     .modal-bg.open{display:flex}
-    .modal{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;padding:22px;border:1px solid var(--line)}
+    .modal{background:#fff;border-radius:18px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;padding:22px;border:1px solid var(--line)}
     .m-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
     .m-btn{border:1px solid var(--line);background:#fff;padding:6px 11px;border-radius:8px;font-size:.78rem;font-weight:600;cursor:pointer}
-    .fg{display:grid;gap:11px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .fi label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:4px}
-    .fi input,.fi select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:.86rem}
+    .m-btn:hover{border-color:var(--navy)}
+    .lab-set-tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+    .ls-tab{border:1px solid var(--line);background:var(--bg);color:var(--navy);padding:5px 10px;border-radius:8px;font-size:.75rem;font-weight:600;cursor:pointer}
+    .ls-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .fg{display:grid;gap:11px}.fr2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fr3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+    .fi label{display:block;font-size:.74rem;font-weight:700;color:var(--muted);margin-bottom:4px}
+    .fi input,.fi select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font-size:.85rem;background:#fff}
     .opt-r{display:grid;grid-template-columns:1fr 120px 34px;gap:6px;margin-bottom:6px}
     .opt-del{border:none;background:var(--red-bg);color:var(--red);border-radius:8px;font-weight:700;cursor:pointer}
     .m-foot{display:flex;justify-content:space-between;gap:10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
@@ -209,6 +224,7 @@
       </div>
       <span class="hub-label">Laboratorios</span>
       <div class="labs-grid" id="labTabs"></div>
+      <div class="lab-meta-strip internal-only" id="labMetaStrip"></div>
       <div class="subfilters">
         <div class="pills-scroll" id="catTabs"></div>
         <div class="right-tools">
@@ -222,7 +238,7 @@
           <div class="view-sw">
             <button class="v-btn active" id="btnViewCards" onclick="setViewMode('cards')">Tarjetas</button>
             <button class="v-btn" id="btnViewList" onclick="setViewMode('list')">Lista</button>
-            <button class="v-btn internal-only" id="btnViewRaw" onclick="setViewMode('raw')" title="Precios exactos sin IVA de tus archivos">Sin IVA</button>
+            <button class="v-btn internal-only" id="btnViewRaw" onclick="setViewMode('raw')" title="Precios exactos sin IVA">Sin IVA</button>
           </div>
         </div>
       </div>
@@ -274,8 +290,8 @@
         <div class="pt-grand"><span>Total a Pagar</span><strong id="qFinalTotal">$0.00</strong></div>
       </div>
       <div class="int-box internal-only" id="internalSummary">
-        <div class="int-r"><span>Costo Lab (s/IVA <span id="qIvaPctLabel">16</span>%):</span><strong id="qCostNoIva">$0.00</strong></div>
-        <div class="int-r"><span>Costo Total c/IVA:</span><strong id="qCostWithIva">$0.00</strong></div>
+        <div class="int-r"><span>Costo Lab Neto (s/IVA):</span><strong id="qCostNoIva">$0.00</strong></div>
+        <div class="int-r"><span>Costo Lab Total (c/IVA):</span><strong id="qCostWithIva">$0.00</strong></div>
         <div class="int-p"><span>Tu Ganancia Neta:</span><span id="qProfit">$0.00 (0%)</span></div>
       </div>
       <div class="q-btns">
@@ -291,21 +307,34 @@
     <button onclick="toggleMobileQuote()">Ver Cotización</button>
   </div>
 
+  <!-- Modal Ajustes por Laboratorio -->
   <div class="modal-bg" id="settingsModal">
     <div class="modal">
-      <div class="m-head"><h3>Ajustes, Logotipo y Respaldo</h3><button class="m-btn" onclick="closeSettingsModal()">Cerrar</button></div>
+      <div class="m-head"><h3>Ajustes por Laboratorio y Seguridad</h3><button class="m-btn" onclick="closeSettingsModal()">Cerrar</button></div>
       <div class="fg">
-        <div class="fr2">
-          <div class="fi"><label>IVA Laboratorio (%)</label><input type="number" id="ivaInput" value="16" min="0" max="50" step="1" /></div>
-          <div class="fi"><label>Factor de Venta</label><input type="number" id="factorInput" value="2.5" min="1" max="10" step="0.1" /></div>
+        <div class="fi">
+          <label>Configurar Laboratorio:</label>
+          <div class="lab-set-tabs" id="labSettingTabs"></div>
+        </div>
+        <div class="fr3">
+          <div class="fi"><label>IVA Lab (%)</label><input type="number" id="ivaInput" min="0" max="50" step="1" /></div>
+          <div class="fi"><label>Factor Venta</label><input type="number" id="factorInput" min="1" max="15" step="0.1" /></div>
+          <div class="fi"><label>Promo Lab (%)</label><input type="number" id="labDiscInput" min="0" max="90" step="1" title="Descuento que te otorga el laboratorio" /></div>
         </div>
         <div class="fr2">
-          <div class="fi"><label>Aplicar factor sobre:</label><select id="factorBase"><option value="withIva">Costo con IVA (× 1.16 × Factor)</option><option value="noIva">Costo sin IVA (× Factor)</option></select></div>
-          <div class="fi"><label>Redondeo:</label><select id="roundSelect"><option value="exact">Exacto</option><option value="10">Al $10</option><option value="50">Al $50</option></select></div>
+          <div class="fi"><label>Aplicar factor sobre:</label><select id="factorBase"><option value="withIva">Costo con IVA</option><option value="noIva">Costo sin IVA</option></select></div>
+          <div class="fi"><label>Si hay Promo Lab (%):</label><select id="promoMode"><option value="passToClient">También baja precio público</option><option value="keepPublic">Solo baja mi costo (+ ganancia)</option></select></div>
         </div>
-        <div class="fi"><label>PIN para salir de Modo Cliente (vacío = sin PIN)</label><input type="text" id="pinInput" maxlength="8" placeholder="Ej. 1992" /></div>
+        <div class="fr2">
+          <div class="fi"><label>Redondeo (este lab):</label><select id="roundSelect"><option value="exact">Exacto</option><option value="10">Al $10</option><option value="50">Al $50</option></select></div>
+          <div class="fi"><label>PIN Modo Cliente (general):</label><input type="text" id="pinInput" maxlength="8" placeholder="Ej. 1992" /></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="button" class="m-btn" onclick="applyLabSettingsToAll()">Aplicar este IVA, Factor y Promo a todos los labs</button>
+        </div>
+
         <div class="fi" style="background:var(--bg);padding:10px;border-radius:10px;border:1px solid var(--line);">
-          <label>Logotipo Original (si subes <code>logo.png</code> a GitHub carga solo, o cárgalo aquí):</label>
+          <label>Logotipo Original (sube <code>logo.png</code> en GitHub o cárgalo aquí):</label>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
             <button type="button" class="m-btn" onclick="document.getElementById('logoFile').click()">Subir mi logo</button>
             <button type="button" class="m-btn" onclick="clearCustomLogo()">Usar logo.png / SVG</button>
@@ -346,8 +375,15 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const LABS=["Todos","Essilor","Zeiss","Shamir","Provedoptic","Nueva Era","Visual Optic","Quintin"];
-    const STORAGE_KEY="optica_catalogo_v5", CONFIG_KEY="optica_config_v3", LOGO_KEY="optica_logo_v1";
+    const REAL_LABS=["Essilor","Zeiss","Shamir","Provedoptic","Nueva Era","Visual Optic","Quintin"];
+    const LABS=["Todos",...REAL_LABS];
+    const STORAGE_KEY="optica_catalogo_v5", CONFIG_KEY="optica_config_v4", LOGO_KEY="optica_logo_v1";
+    const COLOR_GROUPS={
+      polarizado:[{n:"Gris (Grey)",h:"#6b7280"},{n:"Marrón (Brown)",h:"#7c4a2d"}],
+      adaptivesun:[{n:"Grey (Gris)",h:"#6b7280"},{n:"Brown (Marrón/Café)",h:"#7c4a2d"},{n:"Pioneer (Verde-grisáceo)",h:"#4f6354"},{n:"Blue (Azul)",h:"#2563eb"}],
+      transitions:[{n:"Rubí",h:"#9f1239"},{n:"Gris",h:"#6b7280"},{n:"Ámbar",h:"#d97706"},{n:"Café",h:"#7c4a2d"},{n:"Zafiro",h:"#1d4ed8"},{n:"Amatista",h:"#7e22ce"},{n:"Verde Esmeralda",h:"#059669"},{n:"Verde Grafito",h:"#3f4f42"}]
+    };
+
     let _id=1;
     const it=(lab,cat,name,variant,range,prices)=>({id:_id++,lab,category:cat,name,variant,range,prices});
     const C=(a,b,c,d,e,f,g)=>{const o={};if(a!=null)o["Crizal Natural Look"]=a;if(b!=null)o["Crizal Prevencia"]=b;if(c!=null)o["Crizal Sapphire HR"]=c;if(d!=null)o["Crizal Rock"]=d;if(e!=null)o["Crizal Easy Pro"]=e;if(f!=null)o["Optikot"]=f;if(g!=null)o["Sin AR"]=g;return o;};
@@ -363,7 +399,7 @@
       const N=(c,n,v,r,p)=>pushU("Nueva Era",c,n,v,r,typeof p==="number"?{"Precio (+10%)":ne(p)}:Object.fromEntries(Object.entries(p).map(([k,val])=>[k,ne(val)])));
       const grp=(fn,c,n,rows)=>rows.forEach(([v,r,p])=>fn(c,n,v,r,p));
 
-      // 1. ESSILOR
+      // ESSILOR
       grp(E,"Progresivos","Varilux XR pro",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7112.6,7059.6,7059.6,6899.6,6737.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(10412.6,10359.6,10359.6,10199.6,10037.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:7179.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5012.6,4959.6,4959.6,4799.6,4637.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8352.6,8299.6,8299.6,8139.6,7977.8)]]);
       grp(E,"Progresivos","Varilux XR track",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(6212.6,6159.6,6159.6,5999.6,5837.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(6512.6,6459.6,6459.6,6299.6,6137.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(9612.6,9559.6,9559.6,9399.6,9237.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:6419.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4552.6,4499.6,4499.6,4339.6,4177.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5112.6,5059.6,5059.6,4899.6,4737.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8012.6,7959.6,7959.6,7799.6,7637.8)]]);
       grp(E,"Progresivos","Varilux XR design",[["T&L 1.67 • Blue Capture","Esf +9 a -12 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(5812.6,5759.6,5759.6,5599.6,5437.8)],["Airwear 1.59 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(8152.6,8099.6,8099.6,7939.6,7777.8)],["Airwear 1.59 • Xperio Polarizado","Esf +6 a -10 | Gris y Café",{Optikot:5779.6}],["Orma 1.50 • Blanco","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4112.6,4059.6,4059.6,3899.6,3737.8)],["Orma 1.50 • Blue Capture","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(4612.6,4559.6,4559.6,4399.6,4237.8)],["Orma 1.50 • Transitions GEN S","Esf +6 a -10 | Cil -6 | Add +0.75 a +3.50",C(7812.6,7759.6,7759.6,7599.6,7437.8)]]);
@@ -468,7 +504,7 @@
         ["Terminadas","Terminadas KODAK City","Mid Index 1.56 / Airwear 1.59 • Blanco","Disp +4 a -6 | Cil -2",{"Mid Index 1.56":379.8,"Airwear 1.59":439.8}]
       ].forEach(d=>E(...d));
 
-      // 2. ZEISS 2026
+      // ZEISS
       const zR={"1.74":"Esf -20 a +16 | Cil -6 | Comb 20D","1.67":"Esf -12 a +8 | Cil -6 | Comb 12D","1.6":"Esf -10 a +6 | Cil -6 | Comb 10D","1.59":"Esf -10 a +6 | Cil -6 | Comb 10D","1.5":"Esf -7 a +6 | Cil -4 | Comb 6D"};
       const z4=(nm,rows)=>rows.forEach(([i,d,a,b,c,e])=>Z("Progresivos",nm,`${i} ${d}`,`${zR[i]} | Add +0.75 a ${i==="1.5"?"+3":"+4"}`,Z4(a,b,c,e)));
       const z2=(cat,nm,k1,k2,addTxt,rows)=>rows.forEach(([i,d,a,b])=>Z(cat,nm,`${i} ${d}`,zR[i]+addTxt,Z2(a,b,k1,k2)));
@@ -543,7 +579,7 @@
         ["1.5 PhotoFusion X • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2086,"Light 3D":1917,"Light D":1335}],["1.5 PhotoFusion X • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2059,"Light 3D":1890,"Light D":1308}]
       ]);
 
-      // 3. SHAMIR + CBD
+      // SHAMIR + CBD
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blanco DRIVER MOON","Esf -8 a +6 | Cil -6 | Add +0.75 a +3.50",{"AR Glacier Expression":6669,"AR Glacier Expression + Tinte":6739});
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blue Zero DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":6785});
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Polarizado DRIVER SUN","Esf -8 a +6 | Cil -6",{"AR Glacier SUN":8255});
@@ -587,20 +623,20 @@
       [["991068053","AR HD Blue Armour",569],["991069053","AR HD Green Armour",399],["991044053","Biselado + Ranurado",105],["991048053","Biselado + Ranurado + Abrillantado / Facetado",135],["991033053","Biselado 3 Piezas",169],["991046053","Biselado 3 Piezas + Abrillantado / Facetado",209],["991031053","Biselado Completo",85],["991049053","Biselado Completo + Abrillantado / Facetado",105],["111110053","F. Top 28 CR-39 W (Blanco)",325],["111119053","F. Top 28 CR-39 W (Blanco) Terminado",135],["280201053","F. Top 28 Poly Plus W (Blanco)",779],["294400053","Progresivo HD Element CR-39 Blue Zero",705],["294413053","Progresivo HD Element CR-39 Photo Graph Café",1699],["294417053","Progresivo HD Element CR-39 Photo Graph Gris",1699],["294401053","Progresivo HD Element CR-39 W (Blanco)",619],["294405053","Progresivo HD Element Poly Plus Blue Zero",1239],["294421053","Progresivo HD Element Poly Plus Photo Graph Café",1965],["294425053","Progresivo HD Element Poly Plus Photo Graph Gris",1965],["294408053","Progresivo HD Element Poly Plus W (Blanco)",1199],["132929053","V. Sencillo Poly Plus Blue zero Procesado",589],["132931053","V. Sencillo Poly Plus Blue Zero Terminado",275],["280601053","V. Sencillo Poly Plus Blue Zero Term. AR HD Blue Armour",639],["103006053","V. Sencillo Poly Plus Photo Graph Café",1345],["103007053","V. Sencillo Poly Plus Photo Graph Gris",1345],["280105053","V. Sencillo Poly Plus W (Blanco) Procesado",495],["280102053","V. Sencillo Poly Plus W (Blanco) Terminado",209],["280602053","V. Sencillo Poly Plus W (Blanco) Term. AR HD Green Armour",275]]
         .forEach(([sku,desc,pr])=>S("Básicos Digitales (CBD)",desc,"Lista Básicos Digital 2026 (CBD-BASICOS)",`SKU: ${sku}`,{CBD:pr}));
 
-      // 4. PROVEDOPTIC (AUDITADO 100% EXACTO: PDF + Seto Material Genérico + Vision Plus / Blue Block)
+      // PROVEDOPTIC
       [
-        ["Terminadas","CR-39 W (Blanco)","ND 1.499 • Visión Sencilla","0.00 a ±6.00 | -6.25 a -10 | Cyl 4D / 6D",{"2D (±6.00)":26,"Esf -6.25 a -10 (PDF)":40,"Esf 6.25 a 10 (Seto)":56,"Cyl 4D (PDF)":52,"Cyl 4D (Seto)":56,"Cyl 4D (VP)":60,"Cyl 6D (PDF)":90,"Cyl 6D (VP)":100,"Cyl 6D (Seto)":108}],
+        ["Terminadas","CR-39 W (Blanco)","ND 1.499 • Visión Sencilla","0 a ±6 | -6.25 a -10 | Cyl 4D / 6D",{"2D (±6.00)":26,"Esf -6.25 a -10 (PDF)":40,"Esf 6.25 a 10 (Seto)":56,"Cyl 4D (PDF)":52,"Cyl 4D (Seto)":56,"Cyl 4D (VP)":60,"Cyl 6D (PDF)":90,"Cyl 6D (VP)":100,"Cyl 6D (Seto)":108}],
         ["Terminadas","CR-39 AR","ND 1.499 • Visión Sencilla (Seto)","0.00 a ±6.00 / -0.25 a -2.00",50],
         ["Terminadas","CR-39 Flat-Top","ND 1.499 • Bifocal","+3.00 / -2.00 / -3.00 Add +3.00",{"W (VP)":46,"W (+3/-2 PDF)":48,"W (Seto +/-)":52,"W (-3.00 PDF)":88,"AR (+3/-2 PDF)":90,"AR (+ Seto)":96,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
         ["Terminadas","CR-39 Blend (Invisible)","ND 1.499 • Bifocal Invisible","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 y -3 PDF)":48,"W (VP)":48,"W (+ Seto)":56,"W (- Seto)":60,"AR (+3/-2 PDF)":90,"AR (+ Seto)":98,"AR (- Seto)":100,"AR (-3.00 PDF)":130}],
         ["Terminadas","CR-39 Progresivo Corto / W 14mm","ND 1.499 • Progresivo","+3.00 / -2.00 / -3.00 Add +3.00",{"W (+3/-2 PDF/VP)":130,"W Short (Seto)":150,"W (-3.00 PDF)":170,"AR (+3/-2 PDF)":150,"AR Short (Seto)":174,"AR (-2.25/-3 PDF)":190,"Max AR (PDF)":190}],
-        ["Terminadas","1.56 Hi-Index AR","ND 1.566 • Visión Sencilla","0 a -8 / +0.25 a +6 | Esf y Cil Altos",{"2D (PDF/VP)":49,"2D (Seto)":54,"4D (PDF/VP)":110,"4D (Seto)":112,"6D (PDF)":140,"6D (VP)":150,"6D (Seto)":166,"Esf +6.25~+8 (VP)":120,"Esf +6.25~+8 (Seto)":180,"Esf +8.25~+10 (Seto)":208,"Esf -8.25~-10 (VP)":120,"Esf -8.25~-10 (Seto)":138,"Esf -8.25~-15 (PDF)":136,"Esf -10.25~-14 (VP)":190,"Esf -10.25~-16 (Seto)":158,"Esf -14.25~-16 (VP)":230,"Esf -15.25~-20 (PDF)":190,"Esf -16.25~-20 (VP)":250,"Esf -16.25~-20 (Seto)":204,"5da -10.25~-18/-2D (Seto)":276,"6da -10.25~-18/-4D (Seto)":350,"2D -10/-2D (PDF)":120,"2D -15/-2D (PDF)":250,"4D -8/-4D (VP)":180,"4D -10/-4D (PDF)":190,"4D -10/-4D (Seto)":214,"4D -10/-4D (VP)":240,"4D -14/-4D (VP)":300,"4D -15/-4D (PDF)":310,"6D -8/-6D (VP)":260,"6D -10/-6D (PDF)":250,"6D -10/-6D (VP)":340,"6D -15/-6D (PDF)":310}],
+        ["Terminadas","1.56 Hi-Index AR","ND 1.566 • Visión Sencilla","0 a -8 / +0.25 a +6 | Altos",{"2D (PDF/VP)":49,"2D (Seto)":54,"4D (PDF/VP)":110,"4D (Seto)":112,"6D (PDF)":140,"6D (VP)":150,"6D (Seto)":166,"Esf +6.25~+8 (VP)":120,"Esf +6.25~+8 (Seto)":180,"Esf +8.25~+10 (Seto)":208,"Esf -8.25~-10 (VP)":120,"Esf -8.25~-10 (Seto)":138,"Esf -8.25~-15 (PDF)":136,"Esf -10.25~-14 (VP)":190,"Esf -10.25~-16 (Seto)":158,"Esf -14.25~-16 (VP)":230,"Esf -15.25~-20 (PDF)":190,"Esf -16.25~-20 (VP)":250,"Esf -16.25~-20 (Seto)":204,"5da -10.25~-18/-2D (Seto)":276,"6da -10.25~-18/-4D (Seto)":350,"2D -10/-2D (PDF)":120,"2D -15/-2D (PDF)":250,"4D -8/-4D (VP)":180,"4D -10/-4D (PDF)":190,"4D -10/-4D (Seto)":214,"4D -10/-4D (VP)":240,"4D -14/-4D (VP)":300,"4D -15/-4D (PDF)":310,"6D -8/-6D (VP)":260,"6D -10/-6D (PDF)":250,"6D -10/-6D (VP)":340,"6D -15/-6D (PDF)":310}],
         ["Terminadas","1.56 Hi-Index Tintable HC","ND 1.566 • Blanco Tintable (PDF)","0.00 a -8.00 / +0.25 a +6.00 | -2.00",49],
         ["Terminadas","1.56 Flat-Top / Invisible / Prog Pro-Plus","ND 1.566 • AR (Vision Plus)","(-)2.00 a (+)3.00 / Add +1 a +3",{"Flat-Top AR":95,"Invisible AR":95,"Progresivo Pro-Plus AR":170}],
         ["Terminadas","Super Hi-Index AR (Seto)","Seto Óptico • Alta graduación","0.00 a -10.00 / -2.00 a -4.00",{"1era (-10/-2)":140,"Rx2 (-8/-4)":210}],
         ["Terminadas","1.591 Policarbonato Blanco (HC/W)","ND 1.591 • Visión Sencilla","0.00 a -6.00 / +4.00",{"W (VP 2D)":80,"HC 2D (PDF)":90,"W 1era (Seto)":98,"W 2° 4D (VP)":220,"HC 4D (PDF)":230,"W 2da (Seto)":260,"HC 6D (PDF)":270,"W 3° 6D (VP)":300}],
         ["Terminadas","1.591 Policarbonato AR","ND 1.591 • Visión Sencilla","0.00 a -8.00 / +4.00",{"AR 2D (VP)":100,"AR 2D (PDF)":104,"AR 1era (Seto)":120,"AR 4D (PDF/VP)":240,"AR 6D (PDF)":280,"AR Rx2 (Seto)":300,"AR 3° 6D (VP)":340,"AR Rx3 (Seto)":372}],
-        ["Terminadas","1.591 Photo Policarbonato AR","ND 1.591 • Fotocromático (PDF)","0.00 a -6.00 / +4.00/+6.00",{"2D AR":350,"4D AR":470,"6D AR":560}],
+        ["Terminadas","1.591 Photo Policarbonato AR","ND 1.591 • Fotocromático (PDF)","0.00 a -6.00 / +4/+6",{"2D AR":350,"4D AR":470,"6D AR":560}],
         ["Terminadas","1.591 Poly Flat-Top","ND 1.591 • Bifocal","+3.00 / -2.00 Add +3.00",{"HC (PDF)":190,"AR (PDF)":196,"W (VP)":220,"AR (VP)":240,"Photo AR (PDF)":740}],
         ["Terminadas","1.591 Poly Progresivo Corto","ND 1.591 • Progresivo","+3.00 / -2.00 Add +3.00",{"HC (PDF)":370,"AR (PDF)":390,"W (VP)":460,"AR (VP)":480,"Photo AR (PDF)":640}],
         ["Terminadas","1.556 Photo Blanco / Café / Colores","ND 1.556 • Fotocromático","Visión Sencilla",{"W (VP 2D)":120,"AR 2D (VP)":130,"HC 2D (PDF)":140,"AR 2D (PDF)":160,"Café AR (PDF)":160,"W 2° 4D (VP)":210,"AR 2° 4D (VP)":220,"Colores AR (PDF/VP)":210,"Colores AR (VP -4/2)":220,"Desvanecido AR (PDF)":230,"Esf -8 (PDF)":150,"Esf -10 (VP)":340,"Esf -15 (PDF)":390,"Esf -20 (PDF)":430,"HC 4D (PDF)":270,"AR 4D (PDF)":280,"HC 6D (PDF)":310,"AR 6D (-6/+4 PDF)":330,"AR 3° 6D (VP)":340,"AR 6D (+4.25/+6 PDF)":370}],
@@ -622,7 +658,7 @@
         ["Bases","Base 1.49 Solar / Polarizada","Bases Solares (PDF y VP)","B200/B400/B600",{"Solar Polarizada (PDF)":360,"Solar Polarizada + Espejo (PDF)":400,"Polarizada (VP)":440,"Polarizada + Espejo (VP)":615,"Flat-Top Polarizado (PDF)":700,"Flat-Top Polarizado Gris (VP)":840,"Prog Polarizado Gris (VP)":800,"Prog Polarizado (PDF)":900}]
       ].forEach(d=>P(...d));
 
-      // 5. NUEVA ERA (+10% AUTOMÁTICO)
+      // NUEVA ERA (+10%)
       [
         ["Lentes de Contacto","Biofinity (CooperVision)","30 días y noches • 6 pzas","-0.25 a -12.00 / +0.25 a +7.00",560],
         ["Lentes de Contacto","Biofinity Rango Alto (CooperVision)","30 días y noches • 6 pzas","-13.00 a -20.00 / +8.50 a +15.00",600],
@@ -704,33 +740,63 @@
     }
 
     const DEFAULT_CATALOG=buildDefaultCatalog();
-    let catalog=loadCatalog(), config=loadConfig();
-    let selectedLab="Todos", selectedCat="Todos", selectedTech="Todos", searchQuery="";
-    let viewMode=config.viewMode||"cards", selectedTreatment={}, cart=[], isClientMode=false, toastTimer=null;
+    const defaultLabCfg=()=>({iva:16,factor:2.5,labDisc:0,factorBase:"withIva",promoMode:"passToClient",round:"exact"});
 
     function loadCatalog(){try{const s=localStorage.getItem(STORAGE_KEY);if(s){const p=JSON.parse(s);if(Array.isArray(p)&&p.length>0)return p;}}catch(e){}return JSON.parse(JSON.stringify(DEFAULT_CATALOG));}
     const saveCatalogStorage=()=>localStorage.setItem(STORAGE_KEY,JSON.stringify(catalog));
-    function loadConfig(){try{const s=localStorage.getItem(CONFIG_KEY);if(s)return{iva:16,factor:2.5,factorBase:"withIva",round:"exact",pin:"1992",viewMode:"cards",...JSON.parse(s)};}catch(e){}return{iva:16,factor:2.5,factorBase:"withIva",round:"exact",pin:"1992",viewMode:"cards"};}
+
+    function loadConfig(){
+      let base={pin:"1992",viewMode:"cards",labs:{}};
+      try{
+        const s=localStorage.getItem(CONFIG_KEY);
+        if(s){const p=JSON.parse(s);base={...base,...p};}
+        else{
+          const old=localStorage.getItem("optica_config_v3");
+          if(old){const op=JSON.parse(old);base.pin=op.pin??"1992";base.viewMode=op.viewMode||"cards";REAL_LABS.forEach(l=>base.labs[l]={...defaultLabCfg(),iva:op.iva??16,factor:op.factor??2.5,factorBase:op.factorBase||"withIva",round:op.round||"exact"});}
+        }
+      }catch(e){}
+      REAL_LABS.forEach(l=>{base.labs[l]={...defaultLabCfg(),...(base.labs[l]||{})};});
+      return base;
+    }
     const saveConfigStorage=()=>localStorage.setItem(CONFIG_KEY,JSON.stringify(config));
+    const getLabCfg=(lab)=>config.labs[lab]||defaultLabCfg();
+
+    let catalog=loadCatalog(), config=loadConfig();
+    let selectedLab="Todos", selectedCat="Todos", selectedTech="Todos", searchQuery="";
+    let editingLabSetting="Essilor", viewMode=config.viewMode||"cards";
+    let selectedTreatment={}, selectedColor={}, cart=[], isClientMode=false, toastTimer=null;
+
     const esc=(s)=>String(s??"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
     const fmt=(n)=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
 
     const SVG_FALLBACK=`<div style="display:flex;align-items:center;gap:11px;"><svg width="76" height="34" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#0e1b33" fill="none" stroke-width="5.2" stroke-linecap="butt"><line x1="0" y1="55" x2="62" y2="55"/><line x1="198" y1="55" x2="260" y2="55"/><path d="M62,55 C86,10 174,10 198,55 C174,100 86,100 62,55 Z" stroke-linejoin="round"/><circle cx="130" cy="55" r="30"/><path d="M130,37 V77 A22,22 0 1,1 152,55 H120"/></g></svg><span style="font-family:'Arial Narrow',Arial,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:1.4px;color:#0e1b33;">PROFESIONALES ÓPTICOS</span></div>`;
-    function renderBrandLogos(){
-      const src=localStorage.getItem(LOGO_KEY)||"logo.png";
-      document.getElementById("headerLogoSlot").innerHTML=`<img src="${esc(src)}" alt="Profesionales Ópticos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;align-items:center;">${SVG_FALLBACK}</div>`;
-    }
+    function renderBrandLogos(){const src=localStorage.getItem(LOGO_KEY)||"logo.png";document.getElementById("headerLogoSlot").innerHTML=`<img src="${esc(src)}" alt="Profesionales Ópticos" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div style="display:none;align-items:center;">${SVG_FALLBACK}</div>`;}
     function uploadCustomLogo(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{localStorage.setItem(LOGO_KEY,ev.target.result);renderBrandLogos();showToast("Logotipo actualizado");};r.readAsDataURL(f);e.target.value="";}
     function clearCustomLogo(){localStorage.removeItem(LOGO_KEY);renderBrandLogos();showToast("Logo restaurado");}
-
     function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2000);}
-    function calcPricing(costNoIva){
-      const ivaRate=(Number(config.iva)||0)/100, factor=Number(config.factor)||1, costWithIva=costNoIva*(1+ivaRate);
-      let publicPrice=(config.factorBase==="withIva"?costWithIva:costNoIva)*factor;
-      if(config.round==="10")publicPrice=Math.round(publicPrice/10)*10;
-      else if(config.round==="50")publicPrice=Math.round(publicPrice/50)*50;
+
+    function calcPricing(listNoIva, labName){
+      const lc=getLabCfg(labName);
+      const promo=Math.min(95,Math.max(0,Number(lc.labDisc)||0))/100;
+      const iva=Math.max(0,Number(lc.iva)||0)/100;
+      const factor=Number(lc.factor)||1;
+      const costNoIva=listNoIva*(1-promo);
+      const costWithIva=costNoIva*(1+iva);
+      const listWithIva=listNoIva*(1+iva);
+      const base=(lc.promoMode==="keepPublic")?(lc.factorBase==="withIva"?listWithIva:listNoIva):(lc.factorBase==="withIva"?costWithIva:costNoIva);
+      let publicPrice=base*factor;
+      if(lc.round==="10")publicPrice=Math.round(publicPrice/10)*10;
+      else if(lc.round==="50")publicPrice=Math.round(publicPrice/50)*50;
       const profit=publicPrice-costWithIva;
-      return{costNoIva,costWithIva,publicPrice,profit,marginPct:publicPrice>0?(profit/publicPrice)*100:0};
+      return{listNoIva,costNoIva,costWithIva,publicPrice,profit,marginPct:publicPrice>0?(profit/publicPrice)*100:0,lc};
+    }
+
+    function getLensColors(p, activeTreat){
+      const txt=`${p.name} ${p.variant} ${activeTreat}`.toLowerCase();
+      if(txt.includes("adaptivesun")) return COLOR_GROUPS.adaptivesun;
+      if(txt.includes("polariz")||txt.includes("xperio")) return COLOR_GROUPS.polarizado;
+      if(txt.includes("transitions")||txt.includes("tgns")) return COLOR_GROUPS.transitions;
+      return null;
     }
 
     function matchesTech(p,tech){
@@ -748,7 +814,19 @@
       const vis=isClientMode?LABS.filter(l=>counts[l]>0):LABS;
       if(!vis.includes(selectedLab))selectedLab="Todos";
       document.getElementById("labTabs").innerHTML=vis.map(l=>`<button class="lab-card-btn ${l===selectedLab?'active':''}" onclick="setLab('${esc(l)}')"><span>${esc(l)}</span><span class="lab-cnt">(${counts[l]})</span></button>`).join("");
+      renderLabMetaStrip();
     }
+
+    function renderLabMetaStrip(){
+      const el=document.getElementById("labMetaStrip");
+      if(selectedLab==="Todos"){
+        el.innerHTML=`<span>Cada laboratorio tiene su propio <strong>IVA, Factor y Promo Lab</strong>. Elige un laboratorio arriba o entra a Ajustes.</span><button class="lab-meta-btn" onclick="openSettingsModal()">Configurar laboratorios</button>`;
+      }else{
+        const lc=getLabCfg(selectedLab);
+        el.innerHTML=`<span><strong>${esc(selectedLab)}:</strong> IVA <strong>${lc.iva}%</strong> · Factor <strong>×${lc.factor}</strong> · Promo Lab <strong>${lc.labDisc}%</strong> (${lc.factorBase==="withIva"?"base c/IVA":"base s/IVA"})</span><button class="lab-meta-btn" onclick="openSettingsModal('${esc(selectedLab)}')">Editar ${esc(selectedLab)}</button>`;
+      }
+    }
+
     function renderCatTabs(){
       const base=selectedLab==="Todos"?catalog:catalog.filter(p=>p.lab===selectedLab);
       const cats=["Todos",...new Set(base.map(p=>p.category))];
@@ -760,6 +838,7 @@
     function setCat(c){selectedCat=c;renderCatTabs();renderProducts();}
     function setTech(t){selectedTech=t;renderProducts();}
     function selectTreatment(id,t){selectedTreatment[id]=t;renderProducts();}
+    function selectColor(id,c){selectedColor[id]=c;renderProducts();}
     function setViewMode(m){
       if(isClientMode&&m==="raw")m="cards";
       viewMode=m;config.viewMode=m;saveConfigStorage();
@@ -797,30 +876,32 @@
         return;
       }
       if(viewMode==="list"){
-        wrap.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Producto</th><th>Opción</th><th class="internal-only">Lista s/IVA</th><th class="internal-only">Lab c/IVA</th><th class="internal-only">Ganancia</th><th>Público</th><th></th></tr></thead><tbody>${filtered.map(p=>{
+        wrap.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Producto</th><th>Opción / Color</th><th class="internal-only">Lista s/IVA</th><th class="internal-only">Lab c/IVA</th><th class="internal-only">Ganancia</th><th>Público</th><th></th></tr></thead><tbody>${filtered.map(p=>{
           const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-          const calc=calcPricing(Number(p.prices[act]||0));
-          return`<tr><td><span style="font-size:.67rem;font-weight:700;color:var(--gold);text-transform:uppercase;">${esc(p.lab)} · ${esc(p.category)}</span><strong style="display:block;color:var(--navy);">${esc(p.name)}</strong><span style="font-size:.74rem;color:var(--muted);">${esc(p.variant)}</span></td><td>${treats.length>1?`<select onchange="selectTreatment(${p.id},this.value)">${treats.map(t=>`<option value="${esc(t)}" ${t===act?'selected':''}>${esc(t)}</option>`).join("")}</select>`:`<span style="font-size:.76rem;color:var(--muted);">${esc(act)}</span>`}</td><td class="internal-only" style="font-weight:600;">${fmt(calc.costNoIva)}</td><td class="internal-only" style="color:var(--muted);">${fmt(calc.costWithIva)}</td><td class="internal-only" style="color:var(--green);font-weight:700;">+${fmt(calc.profit)}</td><td><strong style="font-size:1.02rem;color:var(--navy);">${fmt(calc.publicPrice)}</strong></td><td style="white-space:nowrap;"><button class="c-add" style="padding:7px 11px;font-size:.76rem;" onclick="addToCart(${p.id},'${esc(act)}')">Cotizar</button><button class="c-edit internal-only" style="margin-left:4px;" onclick="openModal(${p.id})">Editar</button></td></tr>`;
+          const cols=getLensColors(p,act), actCol=cols?(selectedColor[p.id]&&cols.some(c=>c.n===selectedColor[p.id])?selectedColor[p.id]:cols[0].n):"";
+          const calc=calcPricing(Number(p.prices[act]||0),p.lab);
+          return`<tr><td><span style="font-size:.67rem;font-weight:700;color:var(--gold);text-transform:uppercase;">${esc(p.lab)} · ${esc(p.category)}</span><strong style="display:block;color:var(--navy);">${esc(p.name)}</strong><span style="font-size:.74rem;color:var(--muted);">${esc(p.variant)}</span></td><td>${treats.length>1?`<select onchange="selectTreatment(${p.id},this.value)">${treats.map(t=>`<option value="${esc(t)}" ${t===act?'selected':''}>${esc(t)}</option>`).join("")}</select>`:`<span style="font-size:.76rem;color:var(--muted);">${esc(act)}</span>`}${cols?`<div style="margin-top:4px;"><select onchange="selectColor(${p.id},this.value)">${cols.map(c=>`<option value="${esc(c.n)}" ${c.n===actCol?'selected':''}>Color: ${esc(c.n)}</option>`).join("")}</select></div>`:""}</td><td class="internal-only" style="font-weight:600;">${fmt(calc.listNoIva)}</td><td class="internal-only" style="color:var(--muted);">${fmt(calc.costWithIva)}</td><td class="internal-only" style="color:var(--green);font-weight:700;">+${fmt(calc.profit)}</td><td><strong style="font-size:1.02rem;color:var(--navy);">${fmt(calc.publicPrice)}</strong></td><td style="white-space:nowrap;"><button class="c-add" style="padding:7px 11px;font-size:.76rem;" onclick="addToCart(${p.id},'${esc(act)}','${esc(actCol)}')">Cotizar</button><button class="c-edit internal-only" style="margin-left:4px;" onclick="openModal(${p.id})">Editar</button></td></tr>`;
         }).join("")}</tbody></table></div>`;
         return;
       }
       wrap.innerHTML=`<div class="grid">${filtered.map(p=>{
         const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-        const calc=calcPricing(Number(p.prices[act]||0));
-        return`<article class="card"><div><div class="c-head"><span class="c-kicker">${esc(p.lab)} · ${esc(p.category)}</span><button class="c-edit internal-only" onclick="openModal(${p.id})">Editar</button></div><h3 class="c-title">${esc(p.name)}</h3><div class="c-sub">${esc(p.variant)}</div>${p.range?`<div class="c-rng">${esc(p.range)}</div>`:""}${treats.length>1?`<div class="opts">${treats.map(t=>`<button class="opt-p ${t===act?'active':''}" onclick="selectTreatment(${p.id},'${esc(t)}')">${esc(t)}</button>`).join("")}</div>`:`<div style="font-size:.73rem;color:var(--muted);margin-top:8px;">Opción: <strong>${esc(act)}</strong></div>`}</div><div><div class="c-cost-grid internal-only"><div><span>Lista s/IVA</span><strong>${fmt(calc.costNoIva)}</strong></div><div><span>Lab c/IVA (${config.iva}%)</span><strong>${fmt(calc.costWithIva)}</strong></div><div class="cc-full"><span>Ganancia neta</span><strong>+${fmt(calc.profit)} (${calc.marginPct.toFixed(0)}%)</strong></div></div><div class="c-foot"><div><span class="c-price-lbl">Precio al Público</span><span class="c-price">${fmt(calc.publicPrice)}</span></div><button class="c-add" onclick="addToCart(${p.id},'${esc(act)}')">Cotizar</button></div></div></article>`;
+        const cols=getLensColors(p,act), actCol=cols?(selectedColor[p.id]&&cols.some(c=>c.n===selectedColor[p.id])?selectedColor[p.id]:cols[0].n):"";
+        const calc=calcPricing(Number(p.prices[act]||0),p.lab);
+        return`<article class="card"><div><div class="c-head"><span class="c-kicker">${esc(p.lab)} · ${esc(p.category)}</span><button class="c-edit internal-only" onclick="openModal(${p.id})">Editar</button></div><h3 class="c-title">${esc(p.name)}</h3><div class="c-sub">${esc(p.variant)}</div>${p.range?`<div class="c-rng">${esc(p.range)}</div>`:""}${treats.length>1?`<div class="opts">${treats.map(t=>`<button class="opt-p ${t===act?'active':''}" onclick="selectTreatment(${p.id},'${esc(t)}')">${esc(t)}</button>`).join("")}</div>`:`<div style="font-size:.73rem;color:var(--muted);margin-top:8px;">Opción: <strong>${esc(act)}</strong></div>`}${cols?`<div class="color-row"><div class="color-lbl"><span>Color</span><strong>${esc(actCol)}</strong></div><div class="swatches">${cols.map(c=>`<button type="button" class="sw-btn ${c.n===actCol?'active':''}" style="background:${c.h};" title="${esc(c.n)}" onclick="selectColor(${p.id},'${esc(c.n)}')"></button>`).join("")}</div></div>`:""}</div><div><div class="c-cost-grid internal-only"><div><span>Lista s/IVA${calc.lc.labDisc>0?` (-${calc.lc.labDisc}%)`:""}</span><strong>${fmt(calc.listNoIva)}</strong></div><div><span>Lab c/IVA (${calc.lc.iva}%)</span><strong>${fmt(calc.costWithIva)}</strong></div><div class="cc-full"><span>Ganancia neta (×${calc.lc.factor})</span><strong>+${fmt(calc.profit)} (${calc.marginPct.toFixed(0)}%)</strong></div></div><div class="c-foot"><div><span class="c-price-lbl">Precio al Público</span><span class="c-price">${fmt(calc.publicPrice)}</span></div><button class="c-add" onclick="addToCart(${p.id},'${esc(act)}','${esc(actCol)}')">Cotizar</button></div></div></article>`;
       }).join("")}</div>`;
     }
 
-    function addToCart(pid,tName){
+    function addToCart(pid,tName,colName=""){
       const p=catalog.find(x=>x.id===pid);if(!p)return;
-      const uid=`${pid}__${tName}`, ex=cart.find(i=>i.uid===uid);
-      if(ex)ex.qty+=1; else cart.push({uid,productId:pid,lab:p.lab,name:p.name,variant:p.variant,treatment:tName,costNoIva:Number(p.prices[tName]||0),qty:1,isCustom:false});
-      renderQuote();showToast(`Agregado: ${p.name}`);
+      const uid=`${pid}__${tName}__${colName}`, ex=cart.find(i=>i.uid===uid);
+      if(ex)ex.qty+=1; else cart.push({uid,productId:pid,lab:p.lab,name:p.name,variant:p.variant,treatment:tName,color:colName,costNoIva:Number(p.prices[tName]||0),qty:1,isCustom:false});
+      renderQuote();showToast(`Agregado: ${p.name}${colName?' ('+colName+')':''}`);
     }
     function addCustomItemToCart(){
       const name=document.getElementById("qcName").value.trim(), price=parseFloat(document.getElementById("qcPrice").value);
       if(!name||isNaN(price)||price<0)return showToast("Escribe un concepto y precio válido");
-      cart.push({uid:`custom_${Date.now()}`,productId:null,lab:"Óptica",name,variant:"Concepto directo",treatment:"Público",customPublic:price,costNoIva:0,qty:1,isCustom:true});
+      cart.push({uid:`custom_${Date.now()}`,productId:null,lab:"Óptica",name,variant:"Concepto directo",treatment:"Público",color:"",customPublic:price,costNoIva:0,qty:1,isCustom:true});
       document.getElementById("qcName").value="";document.getElementById("qcPrice").value="";document.getElementById("qcBox").classList.remove("open");
       renderQuote();showToast(`Sumado: ${name}`);
     }
@@ -839,7 +920,7 @@
       const enriched=cart.map(it=>{
         if(it.isCustom){publicSub+=it.customPublic*it.qty;count+=it.qty;return{...it,unitPublic:it.customPublic,linePublic:it.customPublic*it.qty};}
         const prod=catalog.find(p=>p.id===it.productId), live=prod&&prod.prices[it.treatment]!==undefined?Number(prod.prices[it.treatment]):it.costNoIva;
-        const c=calcPricing(live);publicSub+=c.publicPrice*it.qty;totalCostNoIva+=c.costNoIva*it.qty;totalCostWithIva+=c.costWithIva*it.qty;count+=it.qty;
+        const c=calcPricing(live,it.lab);publicSub+=c.publicPrice*it.qty;totalCostNoIva+=c.costNoIva*it.qty;totalCostWithIva+=c.costWithIva*it.qty;count+=it.qty;
         return{...it,unitPublic:c.publicPrice,linePublic:c.publicPrice*it.qty};
       });
       const dt=document.getElementById("discountType").value, raw=Math.max(0,Number(document.getElementById("discountVal").value)||0);
@@ -851,13 +932,12 @@
       const s=getQuoteSummary(), box=document.getElementById("quoteItems");
       box.innerHTML=s.items.length===0
         ?`<div class="q-empty">Selecciona una solución del catálogo y presiona <strong>Cotizar</strong> para presentar el resumen al paciente.</div>`
-        :s.items.map(i=>`<div class="q-item"><div style="flex:1;min-width:0;"><div class="q-item-name">${esc(i.name)}</div><div class="q-item-sub">${esc(i.lab)} · ${esc(i.treatment)}</div></div><div class="q-item-right"><div class="q-item-price">${fmt(i.linePublic)}</div><div class="q-step"><button onclick="changeQty('${esc(i.uid)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.uid)}',1)">+</button></div></div></div>`).join("");
+        :s.items.map(i=>`<div class="q-item"><div style="flex:1;min-width:0;"><div class="q-item-name">${esc(i.name)}</div><div class="q-item-sub">${esc(i.lab)} · ${esc(i.treatment)}${i.color?` · Color: ${esc(i.color)}`:""}</div></div><div class="q-item-right"><div class="q-item-price">${fmt(i.linePublic)}</div><div class="q-step"><button onclick="changeQty('${esc(i.uid)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.uid)}',1)">+</button></div></div></div>`).join("");
       document.getElementById("qPillCount").textContent=s.count;
       document.getElementById("qPublicSub").textContent=fmt(s.publicSub);
       document.getElementById("qDiscAmt").textContent="-"+fmt(s.discAmt);
       document.getElementById("discRow").style.display=s.discAmt>0?"flex":"none";
       document.getElementById("qFinalTotal").textContent=fmt(s.finalTotal);
-      document.getElementById("qIvaPctLabel").textContent=config.iva;
       document.getElementById("qCostNoIva").textContent=fmt(s.totalCostNoIva);
       document.getElementById("qCostWithIva").textContent=fmt(s.totalCostWithIva);
       document.getElementById("qProfit").textContent=`${s.profit>=0?'+':''}${fmt(s.profit)} (${s.marginPct.toFixed(1)}%)`;
@@ -873,7 +953,7 @@
       if(client)msg+=`Paciente: ${client}\n`;
       if(rx){msg+=`Graduación: OD(${rx.od.join(" / ")}) | OI(${rx.oi.join(" / ")})`;if(rx.dip)msg+=` | DIP: ${rx.dip}`;msg+=`\n`;}
       msg+=`--------------------------\n`;
-      s.items.forEach(i=>{msg+=`• ${i.qty}x ${i.name} (${i.variant} - ${i.treatment}): ${fmt(i.linePublic)}\n`;});
+      s.items.forEach(i=>{msg+=`• ${i.qty}x ${i.name} (${i.variant} - ${i.treatment}${i.color?` - Color ${i.color}`:""}): ${fmt(i.linePublic)}\n`;});
       msg+=`--------------------------\n`;
       if(s.discAmt>0)msg+=`Subtotal: ${fmt(s.publicSub)}\nDescuento: -${fmt(s.discAmt)}\n`;
       msg+=`*TOTAL A PAGAR: ${fmt(s.finalTotal)}*\n\nAv. Cuauhtémoc 53, Local 5, Col. Amatitlán, Cuernavaca, Mor.\nTel: 777 318 5434 | WhatsApp: 777 442 4455\nwww.examendelavista.com.mx`;
@@ -897,7 +977,7 @@
           <div class="p-info"><strong>COTIZACIÓN</strong><br/>Fecha: ${esc(today)}<br/>Paciente: <strong>${esc(client)}</strong></div>
         </div>
         ${rx?`<div class="p-rx"><strong>Receta / Graduación:</strong><br/>OD: Esf ${esc(rx.od[0]||'-')} | Cil ${esc(rx.od[1]||'-')} | Eje ${esc(rx.od[2]||'-')} | Add ${esc(rx.od[3]||'-')}<br/>OI: Esf ${esc(rx.oi[0]||'-')} | Cil ${esc(rx.oi[1]||'-')} | Eje ${esc(rx.oi[2]||'-')} | Add ${esc(rx.oi[3]||'-')}${rx.dip?` &nbsp;|&nbsp; DIP: ${esc(rx.dip)}`:''}</div>`:''}
-        <table class="p-table"><thead><tr><th>Cant.</th><th>Descripción</th><th>P. Unitario</th><th>Importe</th></tr></thead><tbody>${s.items.map(i=>`<tr><td>${i.qty}</td><td><strong>${esc(i.name)}</strong><br/><small>${esc(i.variant)} — ${esc(i.treatment)}</small></td><td>${fmt(i.unitPublic)}</td><td><strong>${fmt(i.linePublic)}</strong></td></tr>`).join("")}</tbody></table>
+        <table class="p-table"><thead><tr><th>Cant.</th><th>Descripción</th><th>P. Unitario</th><th>Importe</th></tr></thead><tbody>${s.items.map(i=>`<tr><td>${i.qty}</td><td><strong>${esc(i.name)}</strong><br/><small>${esc(i.variant)} — ${esc(i.treatment)}${i.color?` — Color: ${esc(i.color)}`:""}</small></td><td>${fmt(i.unitPublic)}</td><td><strong>${fmt(i.linePublic)}</strong></td></tr>`).join("")}</tbody></table>
         <div class="p-totals"><div><span>Subtotal:</span><span>${fmt(s.publicSub)}</span></div>${s.discAmt>0?`<div><span>Descuento:</span><span>-${fmt(s.discAmt)}</span></div>`:''}<div class="p-grand"><span>Total:</span><span>${fmt(s.finalTotal)}</span></div></div>
         <div class="p-foot">Av. Cuauhtémoc 53, Local 5, Col. Amatitlán, CP 62410, Cuernavaca, Morelos.<br/>Tel: 777 318 5434 / 777 314 5034 · WhatsApp: 777 442 4455 · www.examendelavista.com.mx<br/>Precios en moneda nacional sujetos a cambio sin previo aviso.</div>`;
       window.print();
@@ -914,8 +994,29 @@
     }
 
     function toggleMobileQuote(){document.getElementById("quotePanel").classList.toggle("open");}
-    function openSettingsModal(){document.getElementById("settingsModal").classList.add("open");}
+
+    // Ajustes por Laboratorio
+    function renderLabSettingTabs(){
+      document.getElementById("labSettingTabs").innerHTML=REAL_LABS.map(l=>`<button type="button" class="ls-tab ${l===editingLabSetting?'active':''}" onclick="selectLabSetting('${esc(l)}')">${esc(l)}</button>`).join("");
+    }
+    function selectLabSetting(lab){
+      editingLabSetting=lab;
+      renderLabSettingTabs();
+      syncConfigUI();
+    }
+    function openSettingsModal(lab=null){
+      editingLabSetting=(lab&&REAL_LABS.includes(lab))?lab:(selectedLab!=="Todos"?selectedLab:"Essilor");
+      renderLabSettingTabs();
+      syncConfigUI();
+      document.getElementById("settingsModal").classList.add("open");
+    }
     function closeSettingsModal(){document.getElementById("settingsModal").classList.remove("open");showToast("Ajustes guardados");}
+    function applyLabSettingsToAll(){
+      const src=getLabCfg(editingLabSetting);
+      REAL_LABS.forEach(l=>config.labs[l]={...src});
+      saveConfigStorage();renderLabMetaStrip();renderProducts();renderQuote();
+      showToast(`Ajustes de ${editingLabSetting} aplicados a todos`);
+    }
 
     function openModal(productId=null,defaultLab="Essilor"){
       const modal=document.getElementById("productModal"),container=document.getElementById("priceOptionsContainer");container.innerHTML="";
@@ -967,20 +1068,32 @@
       renderLabTabs();renderCatTabs();renderProducts();renderQuote();closeSettingsModal();showToast("Catálogo restaurado");
     }
     function syncConfigUI(){
-      document.getElementById("ivaInput").value=config.iva;document.getElementById("factorInput").value=config.factor;
-      document.getElementById("factorBase").value=config.factorBase;document.getElementById("roundSelect").value=config.round;
+      const lc=getLabCfg(editingLabSetting);
+      document.getElementById("ivaInput").value=lc.iva;
+      document.getElementById("factorInput").value=lc.factor;
+      document.getElementById("labDiscInput").value=lc.labDisc;
+      document.getElementById("factorBase").value=lc.factorBase;
+      document.getElementById("promoMode").value=lc.promoMode;
+      document.getElementById("roundSelect").value=lc.round;
       document.getElementById("pinInput").value=config.pin??"";
       document.getElementById("btnViewCards").classList.toggle("active",viewMode==="cards");
       document.getElementById("btnViewList").classList.toggle("active",viewMode==="list");
       document.getElementById("btnViewRaw").classList.toggle("active",viewMode==="raw");
     }
-    ["ivaInput","factorInput","factorBase","roundSelect","pinInput"].forEach(id=>{
+    ["ivaInput","factorInput","labDiscInput","factorBase","promoMode","roundSelect"].forEach(id=>{
       document.getElementById(id).addEventListener("input",()=>{
-        config.iva=parseFloat(document.getElementById("ivaInput").value)||0;config.factor=parseFloat(document.getElementById("factorInput").value)||1;
-        config.factorBase=document.getElementById("factorBase").value;config.round=document.getElementById("roundSelect").value;config.pin=document.getElementById("pinInput").value;
-        saveConfigStorage();renderProducts();renderQuote();
+        const lc=config.labs[editingLabSetting]||defaultLabCfg();
+        lc.iva=parseFloat(document.getElementById("ivaInput").value)||0;
+        lc.factor=parseFloat(document.getElementById("factorInput").value)||1;
+        lc.labDisc=parseFloat(document.getElementById("labDiscInput").value)||0;
+        lc.factorBase=document.getElementById("factorBase").value;
+        lc.promoMode=document.getElementById("promoMode").value;
+        lc.round=document.getElementById("roundSelect").value;
+        config.labs[editingLabSetting]=lc;
+        saveConfigStorage();renderLabMetaStrip();renderProducts();renderQuote();
       });
     });
+    document.getElementById("pinInput").addEventListener("input",()=>{config.pin=document.getElementById("pinInput").value;saveConfigStorage();});
     document.getElementById("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;document.getElementById("clearSearchBtn").style.display=searchQuery?"block":"none";renderProducts();});
     document.getElementById("discountType").addEventListener("change",renderQuote);
     document.getElementById("discountVal").addEventListener("input",renderQuote);
