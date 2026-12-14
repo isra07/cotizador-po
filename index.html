@@ -1,3 +1,16 @@
+Aquí tienes el archivo completo ya corregido y con el selector de **Antirreflejante Glacier** y **SPX / Espejeado (Dorado, Plateado, Verde, Azul)** integrado para **Shamir**.
+
+### Qué se agregó y corrigió:
+1. **Selector de Antirreflejante y SPX Espejeado en Shamir** (en vista *Tarjetas* y *Lista*):
+   * **Antirreflejante:** `Sin AR ($0)`, `AR Glacier PRO (+$945)`, `AR Glacier Plus UV PRO (+$1,249)`, `AR Glacier Blue-Shield UV PRO (+$1,355)` y `AR Glacier Expression (+$1,459)` *(si editas el precio de alguno en la pestaña Tratamientos, se actualiza automático)*.
+   * **SPX / Espejeado (+$1,355):** botón activador independiente (puedes usarlo solo o combinado con AR) que al activarse despliega los 4 colores: **Dorado, Plateado, Verde y Azul**.
+   * **Excepciones automáticas:** no aparece en *Tratamientos*, *Servicios*, ni en productos/opciones que **ya tienen AR aplicado** (como *Driver Intelligence*, *New Relax (AR Expression)*, *1.74 AR Expression*, opciones *Con AR Glacier* en Terminadas, o *CBD con AR HD*). Si en un mismo producto cambias de una opción sin AR (ej. *Blanco*) a una que ya incluye AR (ej. *Con AR Glacier PRO*), el selector se oculta automáticamente para no duplicar cobros.
+2. **Cotizador, WhatsApp y PDF:** muestran claramente el AR y/o el color de SPX Espejeado seleccionado y suman su costo s/IVA, c/IVA, ganancia y precio al público.
+3. **Corrección de estabilidad:** se blindó el paso de parámetros en botones (`escJs`) para evitar errores si algún nombre u opción tiene comillas o caracteres especiales.
+
+Copia y pega todo el código siguiente en tu `index.html` de GitHub:
+
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -84,9 +97,19 @@
     .color-lbl{font-size:.7rem;color:var(--muted);font-weight:600;margin-bottom:6px;display:flex;justify-content:space-between}
     .color-lbl strong{color:var(--navy)}
     .swatches{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-    .sw-btn{width:20px;height:20px;border-radius:50%;border:2px solid rgba(14,27,51,.14);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
+    .sw-btn{width:20px;height:20px;border-radius:50%;border:2px solid rgba(14,27,51,.2);cursor:pointer;transition:transform .12s,box-shadow .12s;position:relative}
     .sw-btn:hover{transform:scale(1.12)}
     .sw-btn.active{border-color:#fff;box-shadow:0 0 0 2px var(--navy);transform:scale(1.1)}
+
+    /* Selector Shamir AR + SPX Espejeado */
+    .shamir-box{margin-top:10px;padding:9px 10px;background:var(--bg);border:1px solid var(--line);border-radius:10px;display:grid;gap:7px}
+    .shamir-lbl{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);display:flex;justify-content:space-between;align-items:center}
+    .shamir-sel{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--navy);font-size:.75rem;font-weight:600;outline:none;cursor:pointer}
+    .shamir-sel:focus{border-color:var(--gold)}
+    .spx-toggle{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border:1px solid var(--line);background:#fff;color:var(--navy);padding:5px 9px;border-radius:7px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .spx-toggle:hover{border-color:var(--navy)}
+    .spx-toggle.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .spx-colors{padding-top:4px;border-top:1px dashed #dfd9ca}
 
     .c-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:.72rem;margin-bottom:10px}
     .c-cost-grid div span{display:block;color:var(--muted);font-size:.66rem}
@@ -103,7 +126,9 @@
     table.tbl{width:100%;border-collapse:collapse;font-size:.81rem}
     .tbl th{background:var(--bg);color:var(--muted);font-size:.69rem;text-transform:uppercase;letter-spacing:.6px;text-align:left;padding:11px 13px;border-bottom:1px solid var(--line)}
     .tbl td{padding:11px 13px;border-bottom:1px solid #f1efe8;vertical-align:middle}
-    .tbl select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:.76rem;font-weight:600;max-width:170px;background:#fff}
+    .tbl select{padding:5px 8px;border:1px solid var(--line);border-radius:7px;font-size:.75rem;font-weight:600;max-width:195px;background:#fff}
+    .tbl-spx-row{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:5px}
+    .tbl-spx-chk{display:inline-flex;align-items:center;gap:4px;font-size:.73rem;font-weight:600;color:var(--navy);cursor:pointer;background:var(--bg);border:1px solid var(--line);padding:3px 7px;border-radius:6px}
     .raw-chip{display:inline-flex;align-items:center;gap:5px;background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:3px 8px;margin:2px;font-size:.73rem}
     .raw-chip strong{color:var(--navy)}
 
@@ -383,6 +408,12 @@
       adaptivesun:[{n:"Grey (Gris)",h:"#6b7280"},{n:"Brown (Marrón/Café)",h:"#7c4a2d"},{n:"Pioneer (Verde-grisáceo)",h:"#4f6354"},{n:"Blue (Azul)",h:"#2563eb"}],
       transitions:[{n:"Rubí",h:"#9f1239"},{n:"Gris",h:"#6b7280"},{n:"Ámbar",h:"#d97706"},{n:"Café",h:"#7c4a2d"},{n:"Zafiro",h:"#1d4ed8"},{n:"Amatista",h:"#7e22ce"},{n:"Verde Esmeralda",h:"#059669"},{n:"Verde Grafito",h:"#3f4f42"}]
     };
+    const SPX_COLORS=[
+      {n:"Dorado",h:"#d4af37"},
+      {n:"Plateado",h:"#cbd5e1"},
+      {n:"Verde",h:"#15803d"},
+      {n:"Azul",h:"#1d4ed8"}
+    ];
 
     let _id=1;
     const it=(lab,cat,name,variant,range,prices)=>({id:_id++,lab,category:cat,name,variant,range,prices});
@@ -764,9 +795,11 @@
     let catalog=loadCatalog(), config=loadConfig();
     let selectedLab="Todos", selectedCat="Todos", selectedTech="Todos", searchQuery="";
     let editingLabSetting="Essilor", viewMode=config.viewMode||"cards";
-    let selectedTreatment={}, selectedColor={}, cart=[], isClientMode=false, toastTimer=null;
+    let selectedTreatment={}, selectedColor={}, selectedShamirAR={}, selectedShamirSpx={}, selectedShamirSpxColor={};
+    let cart=[], isClientMode=false, toastTimer=null;
 
     const esc=(s)=>String(s??"").replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const escJs=(s)=>esc(JSON.stringify(String(s??"")));
     const fmt=(n)=>"$"+Number(n||0).toLocaleString("es-MX",{minimumFractionDigits:2,maximumFractionDigits:2});
 
     const SVG_FALLBACK=`<div style="display:flex;align-items:center;gap:11px;"><svg width="76" height="34" viewBox="0 0 260 110" xmlns="http://www.w3.org/2000/svg"><g stroke="#0e1b33" fill="none" stroke-width="5.2" stroke-linecap="butt"><line x1="0" y1="55" x2="62" y2="55"/><line x1="198" y1="55" x2="260" y2="55"/><path d="M62,55 C86,10 174,10 198,55 C174,100 86,100 62,55 Z" stroke-linejoin="round"/><circle cx="130" cy="55" r="30"/><path d="M130,37 V77 A22,22 0 1,1 152,55 H120"/></g></svg><span style="font-family:'Arial Narrow',Arial,sans-serif;font-weight:700;font-size:1.12rem;letter-spacing:1.4px;color:#0e1b33;">PROFESIONALES ÓPTICOS</span></div>`;
@@ -799,306 +832,47 @@
       return null;
     }
 
-    function matchesTech(p,tech){
-      if(tech==="Todos")return true;
-      const text=`${p.name} ${p.variant} ${Object.keys(p.prices||{}).join(" ")}`.toLowerCase();
-      if(tech==="Blanco")return text.includes("blanco")||text.includes(" w ")||text.includes("(blanco)")||text.includes("cr-39 w");
-      if(tech==="Blue")return text.includes("blue")||text.includes("luz azul")||text.includes("prevencia")||text.includes("eyezen")||text.includes("no reflex");
-      if(tech==="Foto")return text.includes("transitions")||text.includes("photofusion")||text.includes("photo")||text.includes("fotocrom")||text.includes("xtractive")||text.includes("color touch")||text.includes("tgns");
-      if(tech==="Polarizado")return text.includes("polariz")||text.includes("xperio")||text.includes("adaptivesun")||text.includes("drivewear")||text.includes("sun")||text.includes("solar")||text.includes("espej");
+    // Catálogo dinámico de tratamientos Shamir (AR Glacier + SPX Espejeado)
+    function getShamirTreatmentCatalog(){
+      const findPrice=(name,key,def)=>{
+        const prod=catalog.find(x=>x.lab==="Shamir"&&x.name===name);
+        return prod&&prod.prices&&prod.prices[key]!==undefined?Number(prod.prices[key]):def;
+      };
+      return{
+        arOptions:[
+          {n:"Sin Antirreflejante",p:0},
+          {n:"AR Glacier PRO",p:findPrice("Shamir AR Glacier PRO","Estándar",945)},
+          {n:"AR Glacier Plus UV PRO",p:findPrice("Shamir AR Glacier Plus UV PRO","Estándar",1249)},
+          {n:"AR Glacier Blue-Shield UV PRO",p:findPrice("Shamir AR Glacier Blue-Shield UV PRO","Estándar",1355)},
+          {n:"AR Glacier Expression",p:findPrice("Shamir AR Glacier Expression","Estándar",1459)}
+        ],
+        spxPrice:findPrice("Shamir SPX / Espejeado","Espejeado",1355)
+      };
+    }
+
+    // Verifica si un producto Shamir admite seleccionar AR + SPX Espejeado
+    // Excluye Tratamientos, Servicios, conceptos no-mica de CBD y cualquier producto/opción que YA tenga AR aplicado
+    function isShamirTreatable(p, activeTreat){
+      if(p.lab!=="Shamir") return false;
+      if(p.category==="Tratamientos"||p.category==="Servicios") return false;
+      if(p.category==="Básicos Digitales (CBD)"&&/^(ar\b|biselado)/i.test(p.name.trim())) return false;
+      const txt=`${p.name} ${p.variant} ${activeTreat}`.toLowerCase();
+      if(/\bar\b/i.test(txt)||txt.includes("antirreflejante")||txt.includes("glacier")) return false;
       return true;
     }
 
-    function renderLabTabs(){
-      const counts={};LABS.forEach(l=>counts[l]=l==="Todos"?catalog.length:catalog.filter(p=>p.lab===l).length);
-      const vis=isClientMode?LABS.filter(l=>counts[l]>0):LABS;
-      if(!vis.includes(selectedLab))selectedLab="Todos";
-      document.getElementById("labTabs").innerHTML=vis.map(l=>`<button class="lab-card-btn ${l===selectedLab?'active':''}" onclick="setLab('${esc(l)}')"><span>${esc(l)}</span><span class="lab-cnt">(${counts[l]})</span></button>`).join("");
-      renderLabMetaStrip();
-    }
-
-    function renderLabMetaStrip(){
-      const el=document.getElementById("labMetaStrip");
-      if(selectedLab==="Todos"){
-        el.innerHTML=`<span>Cada laboratorio tiene su propio <strong>IVA, Factor y Promo Lab</strong>. Elige un laboratorio arriba o entra a Ajustes.</span><button class="lab-meta-btn" onclick="openSettingsModal()">Configurar laboratorios</button>`;
-      }else{
-        const lc=getLabCfg(selectedLab);
-        el.innerHTML=`<span><strong>${esc(selectedLab)}:</strong> IVA <strong>${lc.iva}%</strong> · Factor <strong>×${lc.factor}</strong> · Promo Lab <strong>${lc.labDisc}%</strong> (${lc.factorBase==="withIva"?"base c/IVA":"base s/IVA"})</span><button class="lab-meta-btn" onclick="openSettingsModal('${esc(selectedLab)}')">Editar ${esc(selectedLab)}</button>`;
+    function getShamirExtras(p, activeTreat){
+      if(!isShamirTreatable(p, activeTreat)){
+        return{treatable:false,arName:"Sin Antirreflejante",arPrice:0,spxOn:false,spxColor:"",spxPrice:0,extraCostNoIva:0,extraLabel:"",uidKey:""};
       }
-    }
-
-    function renderCatTabs(){
-      const base=selectedLab==="Todos"?catalog:catalog.filter(p=>p.lab===selectedLab);
-      const cats=["Todos",...new Set(base.map(p=>p.category))];
-      if(!cats.includes(selectedCat))selectedCat="Todos";
-      document.getElementById("catTabs").innerHTML=cats.map(c=>`<button class="cat-pill ${c===selectedCat?'active':''}" onclick="setCat('${esc(c)}')">${esc(c)}</button>`).join("");
-    }
-
-    function setLab(l){selectedLab=l;selectedCat="Todos";renderLabTabs();renderCatTabs();renderProducts();}
-    function setCat(c){selectedCat=c;renderCatTabs();renderProducts();}
-    function setTech(t){selectedTech=t;renderProducts();}
-    function selectTreatment(id,t){selectedTreatment[id]=t;renderProducts();}
-    function selectColor(id,c){selectedColor[id]=c;renderProducts();}
-    function setViewMode(m){
-      if(isClientMode&&m==="raw")m="cards";
-      viewMode=m;config.viewMode=m;saveConfigStorage();
-      document.getElementById("btnViewCards").classList.toggle("active",m==="cards");
-      document.getElementById("btnViewList").classList.toggle("active",m==="list");
-      document.getElementById("btnViewRaw").classList.toggle("active",m==="raw");
-      renderProducts();
-    }
-    function clearSearch(){searchQuery="";document.getElementById("searchInput").value="";document.getElementById("clearSearchBtn").style.display="none";renderProducts();}
-    function resetFilters(){selectedLab="Todos";selectedCat="Todos";selectedTech="Todos";document.getElementById("techSelect").value="Todos";clearSearch();renderLabTabs();renderCatTabs();renderProducts();}
-
-    function renderProducts(){
-      const q=searchQuery.toLowerCase().trim();
-      const filtered=catalog.filter(p=>{
-        if(selectedLab!=="Todos"&&p.lab!==selectedLab)return false;
-        if(selectedCat!=="Todos"&&p.category!==selectedCat)return false;
-        if(!matchesTech(p,selectedTech))return false;
-        if(!q)return true;
-        return p.name.toLowerCase().includes(q)||p.variant.toLowerCase().includes(q)||p.category.toLowerCase().includes(q)||p.lab.toLowerCase().includes(q)||(p.range||"").toLowerCase().includes(q)||Object.keys(p.prices||{}).join(" ").toLowerCase().includes(q);
-      });
-      document.getElementById("resultsCount").textContent=`${filtered.length} producto(s) · ${selectedLab==="Todos"?"Todos los laboratorios":selectedLab}`;
-      const wrap=document.getElementById("catalogContainer");
-      if(filtered.length===0){
-        wrap.innerHTML=`<div style="background:#fff;padding:32px;border-radius:14px;text-align:center;border:1px solid var(--line);"><p style="color:var(--muted);margin-bottom:12px;">Sin resultados para esta búsqueda.</p><button class="m-btn" onclick="resetFilters()">Mostrar todo</button> ${!isClientMode?`<button class="c-add" style="margin-left:6px;" onclick="openModal(null,'${esc(selectedLab==='Todos'?'Visual Optic':selectedLab)}')">+ Agregar</button>`:''}</div>`;
-        return;
-      }
-      if(viewMode==="raw"&&!isClientMode){
-        wrap.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Lab / Categoría</th><th>Producto y Rango</th><th>Precios Exactos SIN IVA (Tal cual archivo)</th><th></th></tr></thead><tbody>${filtered.map(p=>`
-          <tr>
-            <td><strong style="color:var(--navy);font-size:.75rem;">${esc(p.lab)}</strong><br/><span style="font-size:.72rem;color:var(--muted);">${esc(p.category)}</span></td>
-            <td><strong style="color:var(--navy);">${esc(p.name)}</strong><div style="font-size:.75rem;color:var(--muted);">${esc(p.variant)}</div>${p.range?`<div style="font-size:.71rem;color:#9ca3af;">${esc(p.range)}</div>`:""}</td>
-            <td>${Object.entries(p.prices||{}).map(([k,v])=>`<span class="raw-chip">${esc(k)}: <strong>${fmt(v)}</strong></span>`).join("")}</td>
-            <td><button class="c-edit" onclick="openModal(${p.id})">Editar</button></td>
-          </tr>`).join("")}</tbody></table></div>`;
-        return;
-      }
-      if(viewMode==="list"){
-        wrap.innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Producto</th><th>Opción / Color</th><th class="internal-only">Lista s/IVA</th><th class="internal-only">Lab c/IVA</th><th class="internal-only">Ganancia</th><th>Público</th><th></th></tr></thead><tbody>${filtered.map(p=>{
-          const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-          const cols=getLensColors(p,act), actCol=cols?(selectedColor[p.id]&&cols.some(c=>c.n===selectedColor[p.id])?selectedColor[p.id]:cols[0].n):"";
-          const calc=calcPricing(Number(p.prices[act]||0),p.lab);
-          return`<tr><td><span style="font-size:.67rem;font-weight:700;color:var(--gold);text-transform:uppercase;">${esc(p.lab)} · ${esc(p.category)}</span><strong style="display:block;color:var(--navy);">${esc(p.name)}</strong><span style="font-size:.74rem;color:var(--muted);">${esc(p.variant)}</span></td><td>${treats.length>1?`<select onchange="selectTreatment(${p.id},this.value)">${treats.map(t=>`<option value="${esc(t)}" ${t===act?'selected':''}>${esc(t)}</option>`).join("")}</select>`:`<span style="font-size:.76rem;color:var(--muted);">${esc(act)}</span>`}${cols?`<div style="margin-top:4px;"><select onchange="selectColor(${p.id},this.value)">${cols.map(c=>`<option value="${esc(c.n)}" ${c.n===actCol?'selected':''}>Color: ${esc(c.n)}</option>`).join("")}</select></div>`:""}</td><td class="internal-only" style="font-weight:600;">${fmt(calc.listNoIva)}</td><td class="internal-only" style="color:var(--muted);">${fmt(calc.costWithIva)}</td><td class="internal-only" style="color:var(--green);font-weight:700;">+${fmt(calc.profit)}</td><td><strong style="font-size:1.02rem;color:var(--navy);">${fmt(calc.publicPrice)}</strong></td><td style="white-space:nowrap;"><button class="c-add" style="padding:7px 11px;font-size:.76rem;" onclick="addToCart(${p.id},'${esc(act)}','${esc(actCol)}')">Cotizar</button><button class="c-edit internal-only" style="margin-left:4px;" onclick="openModal(${p.id})">Editar</button></td></tr>`;
-        }).join("")}</tbody></table></div>`;
-        return;
-      }
-      wrap.innerHTML=`<div class="grid">${filtered.map(p=>{
-        const treats=Object.keys(p.prices||{}), act=selectedTreatment[p.id]&&treats.includes(selectedTreatment[p.id])?selectedTreatment[p.id]:treats[0];
-        const cols=getLensColors(p,act), actCol=cols?(selectedColor[p.id]&&cols.some(c=>c.n===selectedColor[p.id])?selectedColor[p.id]:cols[0].n):"";
-        const calc=calcPricing(Number(p.prices[act]||0),p.lab);
-        return`<article class="card"><div><div class="c-head"><span class="c-kicker">${esc(p.lab)} · ${esc(p.category)}</span><button class="c-edit internal-only" onclick="openModal(${p.id})">Editar</button></div><h3 class="c-title">${esc(p.name)}</h3><div class="c-sub">${esc(p.variant)}</div>${p.range?`<div class="c-rng">${esc(p.range)}</div>`:""}${treats.length>1?`<div class="opts">${treats.map(t=>`<button class="opt-p ${t===act?'active':''}" onclick="selectTreatment(${p.id},'${esc(t)}')">${esc(t)}</button>`).join("")}</div>`:`<div style="font-size:.73rem;color:var(--muted);margin-top:8px;">Opción: <strong>${esc(act)}</strong></div>`}${cols?`<div class="color-row"><div class="color-lbl"><span>Color</span><strong>${esc(actCol)}</strong></div><div class="swatches">${cols.map(c=>`<button type="button" class="sw-btn ${c.n===actCol?'active':''}" style="background:${c.h};" title="${esc(c.n)}" onclick="selectColor(${p.id},'${esc(c.n)}')"></button>`).join("")}</div></div>`:""}</div><div><div class="c-cost-grid internal-only"><div><span>Lista s/IVA${calc.lc.labDisc>0?` (-${calc.lc.labDisc}%)`:""}</span><strong>${fmt(calc.listNoIva)}</strong></div><div><span>Lab c/IVA (${calc.lc.iva}%)</span><strong>${fmt(calc.costWithIva)}</strong></div><div class="cc-full"><span>Ganancia neta (×${calc.lc.factor})</span><strong>+${fmt(calc.profit)} (${calc.marginPct.toFixed(0)}%)</strong></div></div><div class="c-foot"><div><span class="c-price-lbl">Precio al Público</span><span class="c-price">${fmt(calc.publicPrice)}</span></div><button class="c-add" onclick="addToCart(${p.id},'${esc(act)}','${esc(actCol)}')">Cotizar</button></div></div></article>`;
-      }).join("")}</div>`;
-    }
-
-    function addToCart(pid,tName,colName=""){
-      const p=catalog.find(x=>x.id===pid);if(!p)return;
-      const uid=`${pid}__${tName}__${colName}`, ex=cart.find(i=>i.uid===uid);
-      if(ex)ex.qty+=1; else cart.push({uid,productId:pid,lab:p.lab,name:p.name,variant:p.variant,treatment:tName,color:colName,costNoIva:Number(p.prices[tName]||0),qty:1,isCustom:false});
-      renderQuote();showToast(`Agregado: ${p.name}${colName?' ('+colName+')':''}`);
-    }
-    function addCustomItemToCart(){
-      const name=document.getElementById("qcName").value.trim(), price=parseFloat(document.getElementById("qcPrice").value);
-      if(!name||isNaN(price)||price<0)return showToast("Escribe un concepto y precio válido");
-      cart.push({uid:`custom_${Date.now()}`,productId:null,lab:"Óptica",name,variant:"Concepto directo",treatment:"Público",color:"",customPublic:price,costNoIva:0,qty:1,isCustom:true});
-      document.getElementById("qcName").value="";document.getElementById("qcPrice").value="";document.getElementById("qcBox").classList.remove("open");
-      renderQuote();showToast(`Sumado: ${name}`);
-    }
-    function changeQty(uid,d){const i=cart.findIndex(x=>x.uid===uid);if(i===-1)return;cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);renderQuote();}
-    function clearQuote(){cart=[];["clientName","discountVal","odEsf","odCil","odEje","odAdd","oiEsf","oiCil","oiEje","oiAdd","rxDip"].forEach(id=>document.getElementById(id).value="");renderQuote();showToast("Cotización limpia");}
-    function setQuickDisc(pct){document.getElementById("discountType").value="pct";document.getElementById("discountVal").value=pct===0?"":pct;renderQuote();}
-
-    function getRxSummary(){
-      const v=id=>document.getElementById(id).value.trim(), od=[v("odEsf"),v("odCil"),v("odEje"),v("odAdd")], oi=[v("oiEsf"),v("oiCil"),v("oiEje"),v("oiAdd")], dip=v("rxDip");
-      if(od.every(x=>!x)&&oi.every(x=>!x)&&!dip)return null;
-      return{od,oi,dip};
-    }
-
-    function getQuoteSummary(){
-      let publicSub=0,totalCostNoIva=0,totalCostWithIva=0,count=0;
-      const enriched=cart.map(it=>{
-        if(it.isCustom){publicSub+=it.customPublic*it.qty;count+=it.qty;return{...it,unitPublic:it.customPublic,linePublic:it.customPublic*it.qty};}
-        const prod=catalog.find(p=>p.id===it.productId), live=prod&&prod.prices[it.treatment]!==undefined?Number(prod.prices[it.treatment]):it.costNoIva;
-        const c=calcPricing(live,it.lab);publicSub+=c.publicPrice*it.qty;totalCostNoIva+=c.costNoIva*it.qty;totalCostWithIva+=c.costWithIva*it.qty;count+=it.qty;
-        return{...it,unitPublic:c.publicPrice,linePublic:c.publicPrice*it.qty};
-      });
-      const dt=document.getElementById("discountType").value, raw=Math.max(0,Number(document.getElementById("discountVal").value)||0);
-      const discAmt=dt==="pct"?publicSub*(Math.min(100,raw)/100):Math.min(publicSub,raw), finalTotal=Math.max(0,publicSub-discAmt), profit=finalTotal-totalCostWithIva;
-      return{items:enriched,count,publicSub,discAmt,finalTotal,totalCostNoIva,totalCostWithIva,profit,marginPct:finalTotal>0?(profit/finalTotal)*100:0};
-    }
-
-    function renderQuote(){
-      const s=getQuoteSummary(), box=document.getElementById("quoteItems");
-      box.innerHTML=s.items.length===0
-        ?`<div class="q-empty">Selecciona una solución del catálogo y presiona <strong>Cotizar</strong> para presentar el resumen al paciente.</div>`
-        :s.items.map(i=>`<div class="q-item"><div style="flex:1;min-width:0;"><div class="q-item-name">${esc(i.name)}</div><div class="q-item-sub">${esc(i.lab)} · ${esc(i.treatment)}${i.color?` · Color: ${esc(i.color)}`:""}</div></div><div class="q-item-right"><div class="q-item-price">${fmt(i.linePublic)}</div><div class="q-step"><button onclick="changeQty('${esc(i.uid)}',-1)">−</button><span>${i.qty}</span><button onclick="changeQty('${esc(i.uid)}',1)">+</button></div></div></div>`).join("");
-      document.getElementById("qPillCount").textContent=s.count;
-      document.getElementById("qPublicSub").textContent=fmt(s.publicSub);
-      document.getElementById("qDiscAmt").textContent="-"+fmt(s.discAmt);
-      document.getElementById("discRow").style.display=s.discAmt>0?"flex":"none";
-      document.getElementById("qFinalTotal").textContent=fmt(s.finalTotal);
-      document.getElementById("qCostNoIva").textContent=fmt(s.totalCostNoIva);
-      document.getElementById("qCostWithIva").textContent=fmt(s.totalCostWithIva);
-      document.getElementById("qProfit").textContent=`${s.profit>=0?'+':''}${fmt(s.profit)} (${s.marginPct.toFixed(1)}%)`;
-      document.getElementById("internalSummary").classList.toggle("loss",s.items.length>0&&s.profit<=0);
-      document.getElementById("mobileCount").textContent=s.count;
-      document.getElementById("mobileTotal").textContent=fmt(s.finalTotal);
-    }
-
-    function buildCustomerMessage(){
-      const s=getQuoteSummary();if(s.items.length===0)return null;
-      const client=document.getElementById("clientName").value.trim(), rx=getRxSummary();
-      let msg=`*PROFESIONALES ÓPTICOS — COTIZACIÓN*\n`;
-      if(client)msg+=`Paciente: ${client}\n`;
-      if(rx){msg+=`Graduación: OD(${rx.od.join(" / ")}) | OI(${rx.oi.join(" / ")})`;if(rx.dip)msg+=` | DIP: ${rx.dip}`;msg+=`\n`;}
-      msg+=`--------------------------\n`;
-      s.items.forEach(i=>{msg+=`• ${i.qty}x ${i.name} (${i.variant} - ${i.treatment}${i.color?` - Color ${i.color}`:""}): ${fmt(i.linePublic)}\n`;});
-      msg+=`--------------------------\n`;
-      if(s.discAmt>0)msg+=`Subtotal: ${fmt(s.publicSub)}\nDescuento: -${fmt(s.discAmt)}\n`;
-      msg+=`*TOTAL A PAGAR: ${fmt(s.finalTotal)}*\n\nAv. Cuauhtémoc 53, Local 5, Col. Amatitlán, Cuernavaca, Mor.\nTel: 777 318 5434 | WhatsApp: 777 442 4455\nwww.examendelavista.com.mx`;
-      return msg;
-    }
-
-    function copyQuote(){const msg=buildCustomerMessage();if(!msg)return showToast("Agrega al menos un producto");navigator.clipboard.writeText(msg).then(()=>showToast("Cotización copiada")).catch(()=>showToast("No se pudo copiar"));}
-    function sendWhatsApp(){const msg=buildCustomerMessage();if(!msg)return showToast("Agrega al menos un producto");window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`,"_blank");}
-
-    function printQuote(){
-      const s=getQuoteSummary();if(s.items.length===0)return showToast("Agrega al menos un producto");
-      const client=document.getElementById("clientName").value.trim()||"Público en General", rx=getRxSummary();
-      const today=new Date().toLocaleDateString("es-MX",{year:"numeric",month:"long",day:"numeric"});
-      const savedLogo=localStorage.getItem(LOGO_KEY)||"logo.png";
-      document.getElementById("printArea").innerHTML=`
-        <div class="p-head">
-          <div style="display:flex;align-items:center;gap:14px;">
-            <img src="${esc(savedLogo)}" style="max-height:58px;width:auto;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
-            <div style="display:none;align-items:center;">${SVG_FALLBACK}</div>
-          </div>
-          <div class="p-info"><strong>COTIZACIÓN</strong><br/>Fecha: ${esc(today)}<br/>Paciente: <strong>${esc(client)}</strong></div>
-        </div>
-        ${rx?`<div class="p-rx"><strong>Receta / Graduación:</strong><br/>OD: Esf ${esc(rx.od[0]||'-')} | Cil ${esc(rx.od[1]||'-')} | Eje ${esc(rx.od[2]||'-')} | Add ${esc(rx.od[3]||'-')}<br/>OI: Esf ${esc(rx.oi[0]||'-')} | Cil ${esc(rx.oi[1]||'-')} | Eje ${esc(rx.oi[2]||'-')} | Add ${esc(rx.oi[3]||'-')}${rx.dip?` &nbsp;|&nbsp; DIP: ${esc(rx.dip)}`:''}</div>`:''}
-        <table class="p-table"><thead><tr><th>Cant.</th><th>Descripción</th><th>P. Unitario</th><th>Importe</th></tr></thead><tbody>${s.items.map(i=>`<tr><td>${i.qty}</td><td><strong>${esc(i.name)}</strong><br/><small>${esc(i.variant)} — ${esc(i.treatment)}${i.color?` — Color: ${esc(i.color)}`:""}</small></td><td>${fmt(i.unitPublic)}</td><td><strong>${fmt(i.linePublic)}</strong></td></tr>`).join("")}</tbody></table>
-        <div class="p-totals"><div><span>Subtotal:</span><span>${fmt(s.publicSub)}</span></div>${s.discAmt>0?`<div><span>Descuento:</span><span>-${fmt(s.discAmt)}</span></div>`:''}<div class="p-grand"><span>Total:</span><span>${fmt(s.finalTotal)}</span></div></div>
-        <div class="p-foot">Av. Cuauhtémoc 53, Local 5, Col. Amatitlán, CP 62410, Cuernavaca, Morelos.<br/>Tel: 777 318 5434 / 777 314 5034 · WhatsApp: 777 442 4455 · www.examendelavista.com.mx<br/>Precios en moneda nacional sujetos a cambio sin previo aviso.</div>`;
-      window.print();
-    }
-
-    function toggleClientMode(){
-      if(isClientMode&&config.pin){const e=prompt("Ingresa el PIN para volver a Vista Equipo:");if(e===null)return;if(e.trim()!==String(config.pin).trim())return showToast("PIN incorrecto");}
-      isClientMode=!isClientMode;document.body.classList.toggle("client-mode",isClientMode);
-      const btn=document.getElementById("modeToggleBtn"),sub=document.getElementById("modeSubtitle");
-      btn.textContent=isClientMode?"Vista Equipo":"Modo Cliente";btn.classList.toggle("client-on",isClientMode);
-      sub.textContent=isClientMode?"Modo Cliente · Mostrador":"Vista Equipo · Costos s/IVA, c/IVA y Ganancia";
-      if(isClientMode&&viewMode==="raw")setViewMode("cards");
-      renderLabTabs();renderProducts();showToast(isClientMode?"Modo Cliente activado":"Vista Equipo activada");
-    }
-
-    function toggleMobileQuote(){document.getElementById("quotePanel").classList.toggle("open");}
-
-    // Ajustes por Laboratorio
-    function renderLabSettingTabs(){
-      document.getElementById("labSettingTabs").innerHTML=REAL_LABS.map(l=>`<button type="button" class="ls-tab ${l===editingLabSetting?'active':''}" onclick="selectLabSetting('${esc(l)}')">${esc(l)}</button>`).join("");
-    }
-    function selectLabSetting(lab){
-      editingLabSetting=lab;
-      renderLabSettingTabs();
-      syncConfigUI();
-    }
-    function openSettingsModal(lab=null){
-      editingLabSetting=(lab&&REAL_LABS.includes(lab))?lab:(selectedLab!=="Todos"?selectedLab:"Essilor");
-      renderLabSettingTabs();
-      syncConfigUI();
-      document.getElementById("settingsModal").classList.add("open");
-    }
-    function closeSettingsModal(){document.getElementById("settingsModal").classList.remove("open");showToast("Ajustes guardados");}
-    function applyLabSettingsToAll(){
-      const src=getLabCfg(editingLabSetting);
-      REAL_LABS.forEach(l=>config.labs[l]={...src});
-      saveConfigStorage();renderLabMetaStrip();renderProducts();renderQuote();
-      showToast(`Ajustes de ${editingLabSetting} aplicados a todos`);
-    }
-
-    function openModal(productId=null,defaultLab="Essilor"){
-      const modal=document.getElementById("productModal"),container=document.getElementById("priceOptionsContainer");container.innerHTML="";
-      if(productId!==null){
-        const p=catalog.find(x=>x.id===productId);if(!p)return;
-        document.getElementById("modalTitle").textContent="Editar Producto";document.getElementById("editId").value=p.id;
-        document.getElementById("fLab").value=p.lab;document.getElementById("fCat").value=p.category;document.getElementById("fName").value=p.name;
-        document.getElementById("fVariant").value=p.variant;document.getElementById("fRange").value=p.range||"";
-        document.getElementById("btnDeleteProduct").style.display="inline-block";
-        Object.entries(p.prices).forEach(([k,v])=>addPriceOptionRow(k,v));
-      }else{
-        document.getElementById("modalTitle").textContent="Nuevo Producto";document.getElementById("editId").value="";
-        document.getElementById("fLab").value=defaultLab;document.getElementById("fCat").value=selectedCat!=="Todos"?selectedCat:"Progresivos";
-        document.getElementById("fName").value="";document.getElementById("fVariant").value="";document.getElementById("fRange").value="";
-        document.getElementById("btnDeleteProduct").style.display="none";addPriceOptionRow("Antirreflejante / Único","");
-      }
-      modal.classList.add("open");
-    }
-    function closeModal(){document.getElementById("productModal").classList.remove("open");}
-    function addPriceOptionRow(name="",price=""){
-      const r=document.createElement("div");r.className="opt-r";
-      r.innerHTML=`<input type="text" class="opt-name" placeholder="Tratamiento / Opción" value="${esc(name)}" required /><input type="number" step="0.01" min="0" class="opt-price" placeholder="Precio s/IVA" value="${esc(price)}" required /><button type="button" class="opt-del" onclick="this.parentElement.remove()">✕</button>`;
-      document.getElementById("priceOptionsContainer").appendChild(r);
-    }
-    function saveProduct(e){
-      e.preventDefault();const idVal=document.getElementById("editId").value,pricesObj={};
-      document.querySelectorAll("#priceOptionsContainer .opt-r").forEach(r=>{const k=r.querySelector(".opt-name").value.trim(),v=parseFloat(r.querySelector(".opt-price").value);if(k&&!isNaN(v))pricesObj[k]=v;});
-      if(Object.keys(pricesObj).length===0)return showToast("Agrega al menos un precio");
-      const data={id:idVal?Number(idVal):Date.now(),lab:document.getElementById("fLab").value,category:document.getElementById("fCat").value.trim(),name:document.getElementById("fName").value.trim(),variant:document.getElementById("fVariant").value.trim(),range:document.getElementById("fRange").value.trim(),prices:pricesObj};
-      if(idVal){const i=catalog.findIndex(x=>x.id===Number(idVal));if(i!==-1)catalog[i]=data;}else{catalog.unshift(data);selectedLab=data.lab;}
-      saveCatalogStorage();closeModal();renderLabTabs();renderCatTabs();renderProducts();renderQuote();showToast("Producto guardado");
-    }
-    function deleteProduct(){
-      const idVal=Number(document.getElementById("editId").value);if(!idVal||!confirm("¿Eliminar este producto?"))return;
-      catalog=catalog.filter(x=>x.id!==idVal);saveCatalogStorage();closeModal();renderLabTabs();renderCatTabs();renderProducts();renderQuote();showToast("Producto eliminado");
-    }
-    function exportCatalog(){
-      const blob=new Blob([JSON.stringify(catalog,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-      a.href=url;a.download=`profesionales_opticos_precios_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("Lista exportada");
-    }
-    function importCatalog(e){
-      const f=e.target.files[0];if(!f)return;const r=new FileReader();
-      r.onload=ev=>{try{const p=JSON.parse(ev.target.result);if(!Array.isArray(p))throw new Error();catalog=p;saveCatalogStorage();renderLabTabs();renderCatTabs();renderProducts();renderQuote();closeSettingsModal();showToast(`Se importaron ${catalog.length} productos`);}catch{showToast("Archivo JSON inválido");}};
-      r.readAsText(f);e.target.value="";
-    }
-    function resetCatalog(){
-      if(!confirm("¿Restaurar el catálogo original?"))return;
-      catalog=JSON.parse(JSON.stringify(DEFAULT_CATALOG));saveCatalogStorage();selectedLab="Todos";selectedCat="Todos";selectedTech="Todos";document.getElementById("techSelect").value="Todos";
-      renderLabTabs();renderCatTabs();renderProducts();renderQuote();closeSettingsModal();showToast("Catálogo restaurado");
-    }
-    function syncConfigUI(){
-      const lc=getLabCfg(editingLabSetting);
-      document.getElementById("ivaInput").value=lc.iva;
-      document.getElementById("factorInput").value=lc.factor;
-      document.getElementById("labDiscInput").value=lc.labDisc;
-      document.getElementById("factorBase").value=lc.factorBase;
-      document.getElementById("promoMode").value=lc.promoMode;
-      document.getElementById("roundSelect").value=lc.round;
-      document.getElementById("pinInput").value=config.pin??"";
-      document.getElementById("btnViewCards").classList.toggle("active",viewMode==="cards");
-      document.getElementById("btnViewList").classList.toggle("active",viewMode==="list");
-      document.getElementById("btnViewRaw").classList.toggle("active",viewMode==="raw");
-    }
-    ["ivaInput","factorInput","labDiscInput","factorBase","promoMode","roundSelect"].forEach(id=>{
-      document.getElementById(id).addEventListener("input",()=>{
-        const lc=config.labs[editingLabSetting]||defaultLabCfg();
-        lc.iva=parseFloat(document.getElementById("ivaInput").value)||0;
-        lc.factor=parseFloat(document.getElementById("factorInput").value)||1;
-        lc.labDisc=parseFloat(document.getElementById("labDiscInput").value)||0;
-        lc.factorBase=document.getElementById("factorBase").value;
-        lc.promoMode=document.getElementById("promoMode").value;
-        lc.round=document.getElementById("roundSelect").value;
-        config.labs[editingLabSetting]=lc;
-        saveConfigStorage();renderLabMetaStrip();renderProducts();renderQuote();
-      });
-    });
-    document.getElementById("pinInput").addEventListener("input",()=>{config.pin=document.getElementById("pinInput").value;saveConfigStorage();});
-    document.getElementById("searchInput").addEventListener("input",e=>{searchQuery=e.target.value;document.getElementById("clearSearchBtn").style.display=searchQuery?"block":"none";renderProducts();});
-    document.getElementById("discountType").addEventListener("change",renderQuote);
-    document.getElementById("discountVal").addEventListener("input",renderQuote);
-
-    renderBrandLogos();syncConfigUI();renderLabTabs();renderCatTabs();renderProducts();renderQuote();
-  </script>
-</body>
-</html>
+      const catT=getShamirTreatmentCatalog();
+      const arName=selectedShamirAR[p.id]&&catT.arOptions.some(o=>o.n===selectedShamirAR[p.id])?selectedShamirAR[p.id]:"Sin Antirreflejante";
+      const arObj=catT.arOptions.find(o=>o.n===arName)||catT.arOptions[0];
+      const spxOn=!!selectedShamirSpx[p.id];
+      const spxColor=spxOn?(selectedShamirSpxColor[p.id]&&SPX_COLORS.some(c=>c.n===selectedShamirSpxColor[p.id])?selectedShamirSpxColor[p.id]:SPX_COLORS[0].n):"";
+      const spxPrice=spxOn?catT.spxPrice:0;
+      const extraCostNoIva=(Number(arObj.p)||0)+(Number(spxPrice)||0);
+      const parts=[];
+      if(arObj.p>0) parts.push(arObj.n);
+      if(spxOn) parts.push(`SPX Espejeado (${spxColor})`);
+      
