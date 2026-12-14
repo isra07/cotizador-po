@@ -1,16 +1,3 @@
-Aquí tienes el archivo completo ya corregido y con el selector de **Antirreflejante Glacier** y **SPX / Espejeado (Dorado, Plateado, Verde, Azul)** integrado para **Shamir**.
-
-### Qué se agregó y corrigió:
-1. **Selector de Antirreflejante y SPX Espejeado en Shamir** (en vista *Tarjetas* y *Lista*):
-   * **Antirreflejante:** `Sin AR ($0)`, `AR Glacier PRO (+$945)`, `AR Glacier Plus UV PRO (+$1,249)`, `AR Glacier Blue-Shield UV PRO (+$1,355)` y `AR Glacier Expression (+$1,459)` *(si editas el precio de alguno en la pestaña Tratamientos, se actualiza automático)*.
-   * **SPX / Espejeado (+$1,355):** botón activador independiente (puedes usarlo solo o combinado con AR) que al activarse despliega los 4 colores: **Dorado, Plateado, Verde y Azul**.
-   * **Excepciones automáticas:** no aparece en *Tratamientos*, *Servicios*, ni en productos/opciones que **ya tienen AR aplicado** (como *Driver Intelligence*, *New Relax (AR Expression)*, *1.74 AR Expression*, opciones *Con AR Glacier* en Terminadas, o *CBD con AR HD*). Si en un mismo producto cambias de una opción sin AR (ej. *Blanco*) a una que ya incluye AR (ej. *Con AR Glacier PRO*), el selector se oculta automáticamente para no duplicar cobros.
-2. **Cotizador, WhatsApp y PDF:** muestran claramente el AR y/o el color de SPX Espejeado seleccionado y suman su costo s/IVA, c/IVA, ganancia y precio al público.
-3. **Corrección de estabilidad:** se blindó el paso de parámetros en botones (`escJs`) para evitar errores si algún nombre u opción tiene comillas o caracteres especiales.
-
-Copia y pega todo el código siguiente en tu `index.html` de GitHub:
-
-```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
