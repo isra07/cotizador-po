@@ -1475,9 +1475,22 @@
       const idVal=Number(document.getElementById("editId").value);if(!idVal||!confirm("¿Eliminar este producto?"))return;
       catalog=catalog.filter(x=>x.id!==idVal);saveCatalogStorage();closeModal();renderLabTabs();renderCatTabs();renderProducts();renderQuote();showToast("Producto eliminado");
     }
-    function exportCatalog(){
+   function exportCatalog(){
       const blob=new Blob([JSON.stringify(catalog,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-      a.href=url;a.download=`profesionales_opticos_precios_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("Lista exportada");
+      a.href=url;a.download=`profesionales_opticos_precios_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("Lista base exportada");
+    }
+    function exportPublicCatalog(){
+      const out=catalog.map(p=>{
+        const lc=getLabCfg(p.lab), pub={}, cIva={};
+        Object.entries(p.prices||{}).forEach(([k,v])=>{
+          const c=calcPricing(Number(v||0),p.lab);
+          pub[k]=Math.round(c.publicPrice*100)/100;
+          cIva[k]=Math.round(c.costWithIva*100)/100;
+        });
+        return{id:p.id,lab:p.lab,category:p.category,name:p.name,variant:p.variant,range:p.range,prices:pub,labPricesNoIva:p.prices,labPricesWithIva:cIva,appliedConfig:{iva:lc.iva,factor:lc.factor,labDisc:lc.labDisc,factorBase:lc.factorBase,promoMode:lc.promoMode,round:lc.round}};
+      });
+      const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+      a.href=url;a.download=`profesionales_opticos_publico_${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);showToast("Lista con precios al público exportada");
     }
     function importCatalog(e){
       const f=e.target.files[0];if(!f)return;const r=new FileReader();
