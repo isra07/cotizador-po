@@ -419,7 +419,7 @@
         <input type="hidden" id="editId" />
         <div class="fg">
           <div class="fr2">
-            <div class="fi"><label>Laboratorio</label><select id="fLab" required><option value="Essilor">Essilor</option><option value="Zeiss">Zeiss</option><option value="Shamir">Shamir</option><option value="Provedoptic">Provedoptic</option><option value="Nueva Era">Nueva Era</option><option value="Visual Optic">Visual Optic</option><option value="Quintin">Quintin</option></select></div>
+            <div class="fi"><label>Laboratorio</label><select id="fLab" required><option value="Essilor">Essilor</option><option value="Zeiss">Zeiss</option><option value="Shamir">Shamir</option><option value="Provedoptic">Provedoptic</option><option value="Nueva Era">Nueva Era</option><option value="Visual Optic">Visual Optic</option><option value="LC Emmanuel">LC Emmanuel</option></select></div>
             <div class="fi"><label>Categoría</label><input type="text" id="fCat" list="catSug" required /><datalist id="catSug"><option value="Progresivos"/><option value="Visión Sencilla Digital"/><option value="Visión Sencilla Procesada"/><option value="Visión Sencilla Convencional"/><option value="Ocupacionales"/><option value="Bifocal / Ocupacional"/><option value="Control Miopía"/><option value="Graduaciones Especiales"/><option value="Terminadas"/><option value="Bases"/><option value="Tratamientos"/><option value="Servicios"/><option value="Básicos Digitales (CBD)"/><option value="Lentes de Contacto"/><option value="Soluciones y Gotas"/><option value="Accesorios y Estuches"/><option value="Equipo de Gabinete"/><option value="Armazones / Otros"/></datalist></div>
           </div>
           <div class="fi"><label>Nombre / Diseño</label><input type="text" id="fName" required /></div>
@@ -435,9 +435,9 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const REAL_LABS=["Essilor","Zeiss","Shamir","Provedoptic","Nueva Era","Visual Optic","Quintin"];
+    const REAL_LABS=["Essilor","Zeiss","Shamir","Provedoptic","Nueva Era","Visual Optic","LC Emmanuel"];
     const LABS=["Todos",...REAL_LABS];
-    const STORAGE_KEY="optica_catalogo_v5", CONFIG_KEY="optica_config_v4", LOGO_KEY="optica_logo_v1";
+    const STORAGE_KEY="optica_catalogo_v6", CONFIG_KEY="optica_config_v4", LOGO_KEY="optica_logo_v1";
     const COLOR_GROUPS={
       polarizado:[{n:"Gris (Grey)",h:"#6b7280"},{n:"Marrón (Brown)",h:"#7c4a2d"}],
       adaptivesun:[{n:"Grey (Gris)",h:"#6b7280"},{n:"Brown (Marrón/Café)",h:"#7c4a2d"},{n:"Pioneer (Verde-grisáceo)",h:"#4f6354"},{n:"Blue (Azul)",h:"#2563eb"}],
@@ -458,6 +458,7 @@
       const E=(c,n,v,r,p)=>pushU("Essilor",c,n,v,r,p), Z=(c,n,v,r,p)=>pushU("Zeiss",c,n,v,r,p), S=(c,n,v,r,p)=>pushU("Shamir",c,n,v,r,p);
       const P=(c,n,v,r,p)=>pushU("Provedoptic",c,n,v,r,typeof p==="number"?{"Par":p}:p);
       const N=(c,n,v,r,p)=>pushU("Nueva Era",c,n,v,r,typeof p==="number"?{"Precio (+10%)":ne(p)}:Object.fromEntries(Object.entries(p).map(([k,val])=>[k,ne(val)])));
+      const L=(c,n,m,r,p)=>pushU("LC Emmanuel",c,n,`${m} (Distribuidora Emmanuel)`,r,p);
       const grp=(fn,c,n,rows)=>rows.forEach(([v,r,p])=>fn(c,n,v,r,p));
 
       // ESSILOR
@@ -639,7 +640,7 @@
         ["1.5 Blanco • DV BlueProtect","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1837,"Light 3D":1664,"Light D":1061}],["1.5 Blanco • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1775,"Light 3D":1602,"Light D":999}],["1.5 Blanco • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1748,"Light 3D":1575,"Light D":972}],["1.5 Blanco • Sin Tratamiento","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":1669,"Light 3D":1496,"Light D":893}],
         ["1.5 PhotoFusion X • DV Silver","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2086,"Light 3D":1917,"Light D":1335}],["1.5 PhotoFusion X • DV Chrome","Esf -6 a +5 | Cil -4 | Add +1 a +3",{"Light 3DV":2059,"Light 3D":1890,"Light D":1308}]
       ]);
-      // SHAMIR + CBD
+// SHAMIR + CBD
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blanco DRIVER MOON","Esf -8 a +6 | Cil -6 | Add +0.75 a +3.50",{"AR Glacier Expression":6669,"AR Glacier Expression + Tinte":6739});
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Blue Zero DRIVER MOON","Esf -8 a +6 | Cil -6",{"AR Glacier Expression":6785});
       S("Progresivos","Shamir Driver Intelligence Progresivo","1.59 Poly Plus • Polarizado DRIVER SUN","Esf -8 a +6 | Cil -6",{"AR Glacier SUN":8255});
@@ -796,6 +797,59 @@
         ["Equipo de Gabinete","Equipos de Medición y Gabinete","Instrumentación clínica","Nueva Era",{"Lámpara Activadora Photo":600,"Ojo Anatómico":1000,"Cartilla Lectura CP-37C":1200,"Extractor Tornillos Armazón":1400,"Luces de Worth Pack":1450,"Pupilómetro Manual":1600,"Reglas Esquioscópicas":1700,"Regla Adaptar Progresivos":1700,"Ojo Esquemático":1700,"Banco Giratorio Gabinete":1800,"Uveómetro UV-100A":2000,"Ventilet":2540,"Lensómetro Portátil":2900,"Pupilómetro Digital":3800,"Mesa Elevación s/Cajón":6000,"Bastones 14 y 16 Armazones":6690,"Lensómetro Manual":6800,"Mesa Elevación c/Cajón":6800}]
       ].forEach(d=>N(...d));
 
+      // LC EMMANUEL (Distribuidora Emmanuel)
+      [
+        ["Lentes de Contacto","Acuvue Oasys","Johnson","30 días y noches • 6 pzas",{Caja:510}],
+        ["Lentes de Contacto","Acuvue Oasys Toric","Johnson","30 días y noches • 6 pzas",{Caja:670}],
+        ["Lentes de Contacto","Acuvue II","Johnson","6 pzas",{Caja:390}],
+        ["Lentes de Contacto","1-Day Acuvue Oasys","Johnson","30 días • 30 pzas",{Caja:600}],
+        ["Lentes de Contacto","1-Day Acuvue Moist","Johnson","30 días • 30 pzas",{Caja:485}],
+        ["Lentes de Contacto","1-Day Acuvue Moist Toric","Johnson","30 días • 30 pzas",{Caja:660}],
+        ["Lentes de Contacto","Acuvue Vita Esférico","Johnson","30 días y 30 noches • 6 pzas",{Caja:555}],
+        ["Lentes de Contacto","Acuvue Vita Toric","Johnson","30 días y 30 noches • 6 pzas",{Caja:775}],
+        ["Lentes de Contacto","Optima 38","Bausch & Lomb","Par",{Par:960}],
+        ["Lentes de Contacto","SofLens 59","Bausch & Lomb","Caja c/ 6 pzas (- en stock)",{Caja:315}],
+        ["Lentes de Contacto","SofLens Tórico","Bausch & Lomb","Caja c/ 6 pzas",{Caja:520}],
+        ["Lentes de Contacto","Star Colors II","Bausch & Lomb","Cosmético • 2 pzas (stock)",{Par:175}],
+        ["Lentes de Contacto","PureVision Toric","Bausch & Lomb","Caja c/ 6 pzas",{Caja:815}],
+        ["Lentes de Contacto","PureVision II","Bausch & Lomb","Caja c/ 6 pzas",{Caja:720}],
+        ["Lentes de Contacto","Ultra","Bausch & Lomb","Caja c/ 6 pzas",{Caja:515}],
+        ["Lentes de Contacto","Ultra Astigmatismo","Bausch & Lomb","Caja c/ 6 pzas",{Caja:660}],
+        ["Lentes de Contacto","Ultra Multifocal","Bausch & Lomb","Caja c/ 6 pzas",{Caja:925}],
+        ["Lentes de Contacto","Lunare Neutro","Bausch & Lomb","Cosmético • 2 pzas (stock)",{Par:210}],
+        ["Lentes de Contacto","Lunare Graduado","Bausch & Lomb","Cosmético • 2 pzas",{Par:210}],
+        ["Lentes de Contacto","Biotrue 1 Day","Bausch & Lomb","Uso diario • 30 pzas",{Caja:410}],
+        ["Lentes de Contacto","Biotrue 1 Day Astigmatismo","Bausch & Lomb","Uso diario • 30 pzas",{Caja:550}],
+        ["Lentes de Contacto","Biomedics 55","CooperVision","Esférico",{Caja:515}],
+        ["Lentes de Contacto","Biomedics Toric","CooperVision","Astigmatismo",{Caja:775}],
+        ["Lentes de Contacto","Biomedics Now","CooperVision","Mensual",{Caja:320}],
+        ["Lentes de Contacto","Biofinity Esférico","CooperVision","Mensual",{Caja:540}],
+        ["Lentes de Contacto","Biofinity Toric","CooperVision","Astigmatismo",{Caja:780}],
+        ["Lentes de Contacto","Biofinity XR (-12.00 a -20.00)","CooperVision","Rango alto (-12.00 a -20.00)",{Caja:595}],
+        ["Lentes de Contacto","Biofinity Multifocal","CooperVision","Presbicia",{Caja:1020}],
+        ["Lentes de Contacto","Biofinity XR Toric","CooperVision","Astigmatismo rango alto",{Caja:1740}],
+        ["Lentes de Contacto","Clariti 1 Day Esférico","CooperVision","Uso diario • Caja c/ 30 lentes",{Caja:505}],
+        ["Lentes de Contacto","Clariti 1 Day Tórico","CooperVision","Uso diario • Caja c/ 30 lentes",{Caja:600}],
+        ["Lentes de Contacto","Clariti 1 Day Multifocal","CooperVision","Uso diario • Caja c/ 30 lentes",{Caja:730}],
+        ["Lentes de Contacto","Liberti Esférico","CooperVision","Mensual",{Caja:500}],
+        ["Lentes de Contacto","Liberti Toric","CooperVision","Astigmatismo",{Caja:630}],
+        ["Lentes de Contacto","Pupila Negra","Protésico","Por pieza",{Pieza:390}],
+        ["Lentes de Contacto","Air Optix Aqua (agotar)","Alcon","6 pzas",{Caja:420}],
+        ["Lentes de Contacto","FreshLook ColorBlends Neutro","Alcon","Cosmético • Stock",{Par:250}],
+        ["Lentes de Contacto","FreshLook ColorBlends Graduado","Alcon","Cosmético",{Par:260}],
+        ["Lentes de Contacto","FreshLook One-Day Color Neutro","Alcon","Solo por par",{Par:80}],
+        ["Lentes de Contacto","FreshLook One-Day Color (5 pares)","Alcon","Cosmético diario • 5 pares (stock)",{"5 Pares":370}],
+        ["Lentes de Contacto","Air Optix Colors","Alcon","30 días y noches • 2 pzas",{Par:300}],
+        ["Lentes de Contacto","Air Optix Night & Day","Alcon","30 días • 6 pzas",{Caja:1250}],
+        ["Lentes de Contacto","Dailies AquaComfort","Alcon","30 días • 30 pzas",{Caja:500}],
+        ["Lentes de Contacto","Dailies Total 1","Alcon","30 días • 30 pzas",{Caja:950}],
+        ["Lentes de Contacto","Dailies Astigmatismo","Alcon","30 días • 30 pzas",{Caja:730}],
+        ["Lentes de Contacto","Dailies Multifocal","Alcon","30 días • 30 pzas",{Caja:895}],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Esférico","Alcon","Mensual",{Caja:560}],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Tórico","Alcon","Astigmatismo",{Caja:830}],
+        ["Lentes de Contacto","Air Optix Plus HydraGlyde Multifocal","Alcon","Presbicia",{Caja:1300}]
+      ].forEach(d=>L(...d));
+
       return list;
     }
 
@@ -815,6 +869,8 @@
           if(old){const op=JSON.parse(old);base.pin=op.pin??"1992";base.viewMode=op.viewMode||"cards";REAL_LABS.forEach(l=>base.labs[l]={...defaultLabCfg(),iva:op.iva??16,factor:op.factor??2.5,factorBase:op.factorBase||"withIva",round:op.round||"exact"});}
         }
       }catch(e){}
+      if(base.labs.Quintin&&!base.labs["LC Emmanuel"])base.labs["LC Emmanuel"]=base.labs.Quintin;
+      delete base.labs.Quintin;
       REAL_LABS.forEach(l=>{base.labs[l]={...defaultLabCfg(),...(base.labs[l]||{})};});
       return base;
     }
@@ -1234,9 +1290,7 @@
       c.width=W; c.height=H; const ctx=c.getContext("2d");
       ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,H);
 
-      // Header Banner
       ctx.fillStyle="#0e1b33"; ctx.fillRect(0,0,W,168);
-      // White vector logo
       ctx.save(); ctx.translate(60,26); ctx.scale(0.84,0.84);
       ctx.strokeStyle="#ffffff"; ctx.lineWidth=6.2; ctx.lineJoin="round";
       ctx.beginPath(); ctx.moveTo(0,56); ctx.lineTo(62,56); ctx.moveTo(198,56); ctx.lineTo(260,56); ctx.stroke();
@@ -1250,7 +1304,6 @@
       ctx.fillStyle="#cbd5e1"; ctx.font="600 15px 'Plus Jakarta Sans', Arial, sans-serif";
       ctx.fillText("VENTA DE LENTES · IVA INCLUIDO",1066,118);
 
-      // Meta Fields
       const drawField=(lbl,val,x,y,w)=>{
         ctx.textAlign="left"; ctx.fillStyle="#64748b"; ctx.font="700 13px Arial, sans-serif"; ctx.fillText(lbl,x,y);
         ctx.fillStyle="#0e1b33"; ctx.font="600 18px Arial, sans-serif"; ctx.fillText(String(val||"").slice(0,52),x,y+25);
@@ -1263,8 +1316,7 @@
       drawField("VIGENCIA",m.validity,556,272,226);
       drawField("ATENDIÓ",m.servedBy,808,272,260);
 
-      // Table
-      const ty=342, cols=[52,216,660,740,860,948,1068];
+      const ty=342;
       ctx.fillStyle="#0e1b33"; ctx.fillRect(52,ty,1016,42);
       ctx.fillStyle="#ffffff"; ctx.font="700 14px Arial, sans-serif";
       ctx.textAlign="left"; ctx.fillText("TIPO",64,ty+26); ctx.fillText("DESCRIPCIÓN",228,ty+26);
@@ -1293,7 +1345,6 @@
       ctx.fillStyle="#64748b"; ctx.font="400 13.5px Arial, sans-serif"; ctx.textAlign="left";
       ctx.fillText("Todos los precios ya incluyen IVA (16%). El IVA se muestra desglosado en el resumen. Tipo: armazón, lente monofocal, bifocal o progresivo, contacto, escleral, solar, tratamiento, examen.",52,fineY,1016);
 
-      // Bottom Boxes
       const by=fineY+26, bh=304;
       ctx.strokeStyle="#0e1b33"; ctx.lineWidth=2; ctx.strokeRect(52,by,534,bh);
       ctx.fillStyle="#64748b"; ctx.font="700 13px Arial, sans-serif"; ctx.fillText("OBSERVACIONES / MOTIVO DEL DESCUENTO",68,by+26);
@@ -1321,7 +1372,6 @@
       });
       ctx.strokeStyle="#0e1b33"; ctx.lineWidth=2; ctx.strokeRect(sx,by,sw,bh);
 
-      // Signatures
       const sigY=by+bh+88;
       ctx.strokeStyle="#64748b"; ctx.lineWidth=1.5;
       ctx.beginPath(); ctx.moveTo(76,sigY); ctx.lineTo(476,sigY); ctx.moveTo(644,sigY); ctx.lineTo(1044,sigY); ctx.stroke();
@@ -1329,7 +1379,6 @@
       ctx.fillText("Firma de conformidad del cliente",276,sigY+22);
       ctx.fillText("Optometrista / asesor",844,sigY+22);
 
-      // Footer
       const fy=H-102;
       ctx.fillStyle="#0e1b33"; ctx.fillRect(0,fy,W,102);
       ctx.fillStyle="#e2e8f0"; ctx.font="500 15.5px Arial, sans-serif";
