@@ -402,7 +402,7 @@
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line);">
-          <button class="m-btn" onclick="exportCatalog()">Exportar JSON</button>
+          <button class="m-btn" onclick="exportCatalog()">Exportar JSON (Lab s/IVA)</button>           <button class="m-btn" style="background:var(--navy);color:#fff;border-color:var(--navy);" onclick="exportPublicCatalog()">Exportar JSON (Precios Público)</button>
           <button class="m-btn" onclick="document.getElementById('importFile').click()">Importar JSON</button>
           <input type="file" id="importFile" accept=".json" style="display:none" onchange="importCatalog(event)" />
           <button class="m-btn" onclick="resetCatalog()" style="color:var(--red);">Restaurar Original</button>
